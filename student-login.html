@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Facility Login – Fair Access Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --court-navy:#101B33; --court-navy-light:#1D2E56; --court-navy-deep:#0A1226; --chalk:#F6F4EE;
+    --line-white:#fff; --whistle-orange:#FF6B35; --whistle-orange-dark:#D6491F;
+    --turf-green:#17845F; --turf-green-light:#E3F3EC; --amber:#F2B705; --booked-blue:#2E6FE0; --slate:#66707E; --border:#E3E1DA;
+    --shadow-sm:0 1px 3px rgba(10,18,38,.08); --shadow-md:0 16px 40px rgba(10,18,38,.22); --radius:10px; --transition:.2s ease;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:'Work Sans',Arial,sans-serif;color:var(--court-navy);
+    display:flex;flex-direction:column;min-height:100vh;
+    background:
+      radial-gradient(ellipse 700px 500px at 10% 0%, rgba(46,111,224,0.07), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(16,27,51,0.025) 0 2px, transparent 2px 26px),
+      var(--chalk);
+  }
+  a { text-decoration:none; }
+  .top-nav { display:flex; align-items:center; justify-content:flex-start; padding:14px 28px; background:var(--court-navy-deep); }
+  .home-link { color:rgba(255,255,255,.85); font-family:'Oswald',sans-serif; font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em; padding:9px 14px; border-radius:6px; transition:var(--transition); }
+  .home-link:hover { background:rgba(255,255,255,0.1); color:#fff; }
+  .theme-toggle {
+    width:38px; height:38px; margin-left:auto; border:1px solid rgba(255,255,255,.18); border-radius:50%;
+    background:rgba(255,255,255,.08); color:#fff; cursor:pointer; font-size:1rem;
+    display:inline-flex; align-items:center; justify-content:center; transition:var(--transition);
+  }
+  .theme-toggle:hover { background:rgba(255,255,255,.16); transform:translateY(-1px); }
+  .theme-toggle:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+  .center-wrap { flex:1; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .card{background:var(--line-white);border:1px solid var(--border);border-radius:var(--radius);padding:40px 32px;width:100%;max-width:380px;box-shadow:var(--shadow-md);}
+  .scoreboard{background:linear-gradient(180deg,var(--court-navy),var(--court-navy-light));padding:26px;text-align:center;border-radius:var(--radius) var(--radius) 0 0;margin:-40px -32px 26px;position:relative;overflow:hidden;border-bottom:4px solid var(--booked-blue);}
+  .scoreboard::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 22px); }
+  .kicker{position:relative;display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+  .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--booked-blue);}
+  h1{position:relative;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.75rem;text-transform:uppercase;color:var(--line-white);margin:0}
+  .form-group{margin-bottom:16px}
+  label{display:block;font-size:.72rem;font-weight:600;color:var(--slate);margin-bottom:6px;text-transform:uppercase;letter-spacing:.03em}
+  input,select{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:6px;font-family:'Work Sans',sans-serif;font-size:.95rem;background:#fff;transition:var(--transition)}
+  input:focus,select:focus{outline:none;border-color:var(--booked-blue);box-shadow:0 0 0 3px rgba(46,111,224,.15)}
+  .btn{width:100%;padding:14px 0;border:none;border-radius:6px;font-family:'Oswald',sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;transition:var(--transition)}
+  .btn-primary{background:var(--whistle-orange);color:#fff;box-shadow:0 6px 16px rgba(255,107,53,.3)}
+  .btn-primary:hover{background:var(--whistle-orange-dark);transform:translateY(-1px)}
+  .btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .msg{margin-top:12px;font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;text-align:center;min-height:18px}
+  .msg.error{color:var(--whistle-orange-dark)}
+  .msg.success{color:var(--turf-green)}
+  body.dark-mode {
+    background:
+      radial-gradient(ellipse 700px 500px at 10% 0%, rgba(46,111,224,0.08), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 26px),
+      #0E1526;
+    color:#F4F7FB;
+  }
+  body.dark-mode .card { background:#151F33; border-color:#2A3854; box-shadow:0 16px 40px rgba(0,0,0,.35); }
+  body.dark-mode label { color:#B7C0CC; }
+  body.dark-mode input,body.dark-mode select { background:#0F1728; color:#F4F7FB; border-color:#2A3854; }
+  body.dark-mode input:focus { box-shadow:0 0 0 3px rgba(46,111,224,.22); }
+  @media(max-width:420px){.card{padding:28px 20px}}
+</style>
+</head>
+<body>
+<nav class="top-nav"><a href="index.html" class="home-link">Home</a><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">☾</button></nav>
+
+<div class="center-wrap">
+<div class="card">
+  <div class="scoreboard">
+    <p class="kicker">Community Sports Facility</p>
+    <h1>Student Sign In</h1>
+  </div>
+
+  <form id="loginForm" novalidate>
+    <div class="form-group">
+      <label for="studentName">Full name</label>
+      <input type="text" id="studentName" placeholder="e.g. Alex Morgan" required autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label for="studentReg">Registration number</label>
+      <input type="text" id="studentReg" placeholder="e.g. 2023CS001" required autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label for="studentPass">Password</label>
+      <input type="password" id="studentPass" placeholder="Enter password" required autocomplete="current-password">
+    </div>
+    <div class="form-group">
+      <label for="userType">User type</label>
+      <select id="userType" required>
+        <option value="Student">Student</option>
+       
+        <option value="PwD">PwD</option>
+        <option value="Faculty">Faculty</option>
+        <option value="Community">Community</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Continue</button>
+    <p class="msg" id="msg"></p>
+  </form>
+</div>
+</div>
+
+<script>
+(function(){
+  const key = 'soaDarkMode';
+  const button = document.querySelector('.theme-toggle');
+  function applyTheme(isDark){
+    document.body.classList.toggle('dark-mode', isDark);
+    if(button){
+      button.textContent = isDark ? '☀' : '☾';
+      button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  applyTheme(localStorage.getItem(key) === 'true');
+  if(button){
+    button.addEventListener('click', () => {
+      const next = !document.body.classList.contains('dark-mode');
+      localStorage.setItem(key, String(next));
+      applyTheme(next);
+    });
+  }
+})();
+
+const msg = document.getElementById('msg');
+const urlParams = new URLSearchParams(window.location.search);
+const targetDay = urlParams.get('day');
+const targetHour = urlParams.get('hour');
+const targetCat = urlParams.get('cat') || 'courts';
+const cancelFlag = urlParams.get('cancel') === '1';
+const cancelDay = urlParams.get('day');
+const cancelHour = urlParams.get('hour');
+const cancelCat = urlParams.get('cat') || 'courts';
+
+
+// Always send auth to the Python API (app.py, port 8000) so this page works
+// whether it's opened via the server itself or a separate dev server.
+const API_BASE = 'http://127.0.0.1:8000';
+
+const form = document.getElementById('loginForm');
+const submitBtn = form.querySelector('button[type="submit"]');
+
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  msg.textContent=''; msg.className='msg';
+  const name = document.getElementById('studentName').value.trim();
+  const reg = document.getElementById('studentReg').value.trim();
+  const pass = document.getElementById('studentPass').value;
+  if(!name){msg.textContent='Enter your name';msg.className='msg error';return;}
+  if(!reg){msg.textContent='Enter your registration number';msg.className='msg error';return;}
+  if(!pass){msg.textContent='Enter your password';msg.className='msg error';return;}
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Signing in…';
+  let student;
+  try{
+    const response = await fetch(`${API_BASE}/api/auth/student-login`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ reg, password: pass })
+    });
+    const data = await response.json();
+    if(!response.ok){
+      msg.textContent = data.error || 'Invalid registration number or password';
+      msg.className = 'msg error';
+      return;
+    }
+    student = data;
+  }catch(err){
+    msg.textContent = 'Could not reach the server. Start app.py and try again.';
+    msg.className = 'msg error';
+    return;
+  }finally{
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Continue';
+  }
+
+  // Use the server's record as the source of truth for name/userType,
+  // rather than whatever was typed/selected in the form.
+  sessionStorage.setItem('fs_role','student');
+  sessionStorage.setItem('fs_name', student.name);
+  sessionStorage.setItem('fs_reg', student.reg);
+  sessionStorage.setItem('fs_user_type', student.userType);
+  sessionStorage.setItem('fs_token', student.token);
+   if(cancelFlag && cancelDay && cancelHour){
+    // verify against stored booking
+    const storageKey = 'facilityOccupancy_' + cancelCat;
+    const stored = localStorage.getItem(storageKey);
+    if(stored){
+      const occ = JSON.parse(stored);
+      const slot = occ[cancelDay] && occ[cancelDay][+cancelHour];
+       if(slot && slot.type === 'booked' && slot.user === name && (slot.reg || '') === reg){
+        slot.type = 'free';
+        delete slot.user;
+        delete slot.reg;
+        delete slot.userType;
+        localStorage.setItem(storageKey, JSON.stringify(occ));
+
+        // Keep the fairness ledger in sync when a booking is cancelled.
+        const history = JSON.parse(localStorage.getItem('fairnessHistory') || '[]');
+        const cutoff = Date.now() - 7 * 86400000;
+        const remaining = history.filter(x => !(
+          x.reg === reg &&
+          x.category === cancelCat &&
+          x.day === cancelDay &&
+          Number(x.hour) === Number(cancelHour) &&
+          Number(x.ts) >= cutoff
+        ));
+        localStorage.setItem('fairnessHistory', JSON.stringify(remaining));
+
+        location.href = 'booking-dashboard.html';
+        return;
+      }
+    }
+    msg.textContent='Name or registration does not match the booking.';msg.className='msg error';
+    return;
+  }
+
+  let redirect = 'booking-dashboard.html';
+  if(targetDay && targetHour){
+    redirect += `?bookDay=${encodeURIComponent(targetDay)}&bookHour=${encodeURIComponent(targetHour)}&bookCat=${encodeURIComponent(targetCat)}`;
+  }
+  location.href = redirect;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Sports Facility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --court-navy:#101B33;
+    --court-navy-light:#1D2E56;
+    --court-navy-deep:#0A1226;
+    --chalk:#F6F4EE;
+    --line-white:#ffffff;
+    --whistle-orange:#FF6B35;
+    --whistle-orange-dark:#D6491F;
+    --turf-green:#17845F;
+    --turf-green-light:#E3F3EC;
+    --amber:#F2B705;
+    --amber-dark:#B88600;
+    --booked-blue:#2E6FE0;
+    --booked-blue-light:#E8F0FE;
+    --slate:#66707E;
+    --border:#E3E1DA;
+    --shadow-sm:0 1px 3px rgba(10,18,38,.08);
+    --shadow-md:0 10px 28px rgba(10,18,38,.14);
+    --shadow-lg:0 20px 48px rgba(10,18,38,.20);
+    --radius:10px;
+    --transition:.2s ease;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family:'Work Sans',Arial,sans-serif;
+    margin:0;
+    background:var(--chalk);
+    color:var(--court-navy);
+  }
+  a { text-decoration:none; }
+
+  /* ---- Top nav ---- */
+  .top-nav { display:flex; align-items:center; justify-content:space-between; padding:14px 28px; background:var(--court-navy-deep); position:relative; z-index:2; }
+  .top-nav-left { display:flex; align-items:center; gap:12px; }
+  .logo { height:44px; width:auto; border-radius:6px; }
+  .brand-name { font-family:'Oswald',sans-serif; font-weight:600; font-size:1rem; letter-spacing:.04em; text-transform:uppercase; color:var(--line-white); }
+  .top-nav-links { display:flex; gap:6px; }
+  .nav-link { color:rgba(255,255,255,.8); font-family:'Oswald',sans-serif; font-weight:600; font-size:.82rem; text-transform:uppercase; letter-spacing:.05em; padding:9px 14px; border-radius:6px; transition:var(--transition); }
+  .nav-link:hover { background:rgba(255,255,255,.1); color:var(--line-white); }
+  .nav-link.accent { background:var(--whistle-orange); color:#fff; }
+  .nav-link.accent:hover { background:var(--whistle-orange-dark); }
+  .top-nav-actions { display:flex; align-items:center; gap:8px; }
+  .theme-toggle {
+    width:38px; height:38px; border:1px solid rgba(255,255,255,.18); border-radius:50%;
+    background:rgba(255,255,255,.08); color:#fff; cursor:pointer; font-size:1rem;
+    display:inline-flex; align-items:center; justify-content:center; transition:var(--transition);
+  }
+  .theme-toggle:hover { background:rgba(255,255,255,.16); transform:translateY(-1px); }
+  .theme-toggle:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+
+  /* ---- Hero / scoreboard ---- */
+  .scoreboard {
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(242,183,5,0.12), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px),
+      linear-gradient(180deg, var(--court-navy) 0%, var(--court-navy-light) 100%);
+    padding:76px 20px 56px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:5px solid var(--whistle-orange);
+    text-align:center;
+  }
+  .court-arc {
+    position:absolute; pointer-events:none; opacity:.5;
+    width:640px; height:640px; right:-220px; top:-260px;
+    border:2px solid rgba(255,255,255,0.08);
+    border-radius:50%;
+  }
+  .court-arc.two { width:420px; height:420px; right:-120px; top:-160px; border-color:rgba(255,255,255,0.06); }
+  .scoreboard-inner { max-width:1100px; margin:0 auto; position:relative; }
+  .kicker {
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin:0 0 14px;
+  }
+  .kicker::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--whistle-orange); box-shadow:0 0 0 3px rgba(255,107,53,.25); }
+  h1 {
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    font-size:3.2rem;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    color:var(--line-white);
+    margin:0 0 14px;
+    line-height:1.05;
+  }
+  .tagline {
+    font-family:'Work Sans',sans-serif;
+    font-size:1.15rem;
+    color:rgba(255,255,255,0.82);
+    max-width:680px;
+    margin:0 auto 32px;
+  }
+  .btn {
+    display:inline-block;
+    padding:14px 28px;
+    border:none;
+    border-radius:6px;
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    text-decoration:none;
+    cursor:pointer;
+    transition:var(--transition);
+  }
+  .btn-primary { background:var(--whistle-orange); color:#fff; box-shadow:0 6px 16px rgba(255,107,53,.35); }
+  .btn-primary:hover { background:var(--whistle-orange-dark); transform:translateY(-2px); box-shadow:0 10px 22px rgba(255,107,53,.4); }
+  .btn-secondary { background:rgba(255,255,255,.08); color:#fff; margin-left:12px; border:1px solid rgba(255,255,255,.25); }
+  .btn-secondary:hover { background:rgba(255,255,255,.16); transform:translateY(-2px); }
+  .btn:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+
+  /* ---- Stat strip ---- */
+  .stat-strip {
+    display:flex; justify-content:center; gap:0; flex-wrap:wrap;
+    max-width:640px; margin:40px auto 0;
+    border-top:1px solid rgba(255,255,255,.14);
+    padding-top:22px;
+  }
+  .stat { flex:1; min-width:140px; text-align:center; padding:0 12px; }
+  .stat strong { display:block; font-family:'Oswald',sans-serif; font-size:1.7rem; color:var(--amber); letter-spacing:.02em; }
+  .stat span { font-family:'Space Mono',monospace; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+
+  .container { max-width:1100px; margin:0 auto; padding:56px 20px 60px; }
+  .section { margin-bottom:60px; }
+  .eyebrow { text-align:center; font-family:'Space Mono',monospace; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--whistle-orange); margin:0 0 8px; }
+  h2 {
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:1.7rem;
+    text-transform:uppercase;
+    color:var(--court-navy);
+    margin:0 0 28px;
+    text-align:center;
+  }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+  .card {
+    background:var(--line-white);
+    border:1px solid var(--border);
+    border-top:4px solid var(--accent, var(--turf-green));
+    border-radius:var(--radius);
+    padding:30px 24px;
+    text-align:center;
+    box-shadow:var(--shadow-sm);
+    transition:var(--transition);
+  }
+  .card:hover { box-shadow:var(--shadow-md); transform:translateY(-5px); }
+  .card:nth-child(1) { --accent: var(--turf-green); }
+  .card:nth-child(2) { --accent: var(--whistle-orange); }
+  .card:nth-child(3) { --accent: var(--booked-blue); }
+  .card-icon {
+    width:56px; height:56px; margin:0 auto 18px;
+    background:var(--accent, var(--turf-green));
+    background:color-mix(in srgb, var(--accent, var(--turf-green)) 14%, white);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card-icon svg { width:26px; height:26px; fill:var(--accent, var(--turf-green)); }
+  .card h3 { font-family:'Oswald',sans-serif; font-weight:600; font-size:1.1rem; letter-spacing:.02em; text-transform:uppercase; margin:0 0 10px; color:var(--court-navy); }
+  .card p { font-size:0.92rem; color:var(--slate); margin:0; line-height:1.55; }
+  .cta { text-align:center; margin-top:32px; }
+  .cta-panel {
+    background:linear-gradient(120deg, var(--court-navy), var(--court-navy-light));
+    border-radius:14px;
+    padding:44px 28px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-panel::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 26px); }
+  .cta-panel h2 { color:var(--line-white); position:relative; margin-bottom:10px; }
+  .cta-panel p { color:rgba(255,255,255,.75); position:relative; margin:0 0 26px; }
+  .cta-panel .btn-row { position:relative; display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .impact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .impact-card { background:var(--line-white); border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow-sm); }
+  .impact-card strong { display:block; color:var(--turf-green); font-family:'Oswald',sans-serif; font-size:1.35rem; text-transform:uppercase; margin-bottom:6px; }
+  .impact-card p { margin:0; color:var(--slate); font-size:.9rem; line-height:1.55; }
+  footer {
+    border-top:1px solid var(--border);
+    padding:26px 20px;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    color:var(--slate);
+    text-align:center;
+    letter-spacing:.03em;
+  }
+  body.dark-mode { background:#0E1526; color:#F4F7FB; }
+  body.dark-mode .card,
+  body.dark-mode .impact-card { background:#151F33; border-color:#2A3854; box-shadow:0 1px 3px rgba(0,0,0,.28); }
+  body.dark-mode h2,
+  body.dark-mode .card h3 { color:#F4F7FB; }
+  body.dark-mode .card p,
+  body.dark-mode .impact-card p,
+  body.dark-mode footer { color:#B7C0CC; }
+  body.dark-mode .impact-card strong { color:#4DD29D; }
+  body.dark-mode footer { border-color:#2A3854; }
+  @media (max-width:600px) {
+    h1 { font-size:2.2rem; }
+    .btn { display:block; width:100%; margin:8px 0; text-align:center; }
+    .btn-secondary { margin-left:0; }
+    .top-nav { padding:12px 16px; gap:12px; }
+    .top-nav-actions { flex-wrap:wrap; justify-content:flex-end; }
+    .logo { height:34px; }
+    .impact-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <div class="top-nav-left">
+    <img class="logo" src="https://static1.squarespace.com/static/57713a8e2994cae381dd86fe/t/5a06f38af9619a1bb0d41f1a/1510405003944/SOA-PNG.png?format=1500w" alt="Logo">
+    <span class="brand-name">SOA Smart Sports</span>
+  </div>
+  <div class="top-nav-links">
+    <a href="news.html" class="nav-link">News</a>
+    <a href="booking-dashboard.html" class="nav-link">Book</a>
+    <a href="admin-login.html" class="nav-link accent">Admin</a>
+  </div>
+  <div class="top-nav-actions">
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">☾</button>
+  </div>
+</nav>
+
+<div class="scoreboard">
+  <div class="court-arc"></div>
+  <div class="court-arc two"></div>
+  <div class="scoreboard-inner">
+    <p class="kicker">Siksha 'O' Anusandhan University</p>
+    <h1>Play Smart. Train Safe.</h1>
+    <p class="tagline">Book courts, fields, and fitness spaces in seconds. Real‑time availability, fair‑play limits, and group reservations – all from your phone.</p>
+    <a href="booking-dashboard.html" class="btn btn-primary">Check Availability</a>
+    <a href="admin-login.html" class="btn btn-secondary">Admin Panel</a>
+
+    <div class="stat-strip">
+      <div class="stat"><strong>3</strong><span>Spaces&nbsp;·&nbsp;Courts, Fields, Gyms</span></div>
+      <div class="stat"><strong>84</strong><span>Open slots weekly</span></div>
+      <div class="stat"><strong>2</strong><span>Max bookings / day</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <section class="section">
+    <p class="eyebrow">SOA sports ecosystem</p>
+    <h2>Built for fairer play</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg></div>
+        <h3>Demand-Aware Booking</h3>
+        <p>See every open slot for the next week instantly. Colour‑coded statuses let you spot free time at a glance.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <h3>Fair &amp; Inclusive Access</h3>
+        <p>Maximum two bookings per day per person, group reservations protected, and instant cancellation – no double‑booking.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg></div>
+        <h3>Safe, Efficient Operations</h3>
+        <p>Staff can add group reservations, view all bookings, and cancel slots in one secure panel.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">More than reservations</p>
+    <h2>Designed around the challenge</h2>
+    <div class="impact-grid">
+      <article class="impact-card"><strong>Safer spaces</strong><p>Occupancy indicators flag busy periods before a space becomes uncomfortable or unsafe.</p></article>
+      <article class="impact-card"><strong>Weather ready</strong><p>Outdoor bookings can be guided by local conditions, helping teams choose safer alternatives.</p></article>
+      <article class="impact-card"><strong>Energy aware</strong><p>Admin recommendations group lower-demand hours to reduce avoidable lighting and cooling use.</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-panel">
+      <h2>Ready to play?</h2>
+      <p>Grab an open slot before the week fills up, or catch up on the latest scores.</p>
+      <div class="btn-row">
+        <a href="booking-dashboard.html" class="btn btn-primary">Book a Slot Now</a>
+        <a href="news.html" class="btn btn-secondary">Read the News</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>© 2026 Community Sports Facility · Built with care for local athletes</footer>
+
+<script>
+(function(){
+  const key = 'soaDarkMode';
+  const button = document.querySelector('.theme-toggle');
+  function applyTheme(isDark){
+    document.body.classList.toggle('dark-mode', isDark);
+    if(button){
+      button.textContent = isDark ? '☀' : '☾';
+      button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  applyTheme(localStorage.getItem(key) === 'true');
+  if(button){
+    button.addEventListener('click', () => {
+      const next = !document.body.classList.contains('dark-mode');
+      localStorage.setItem(key, String(next));
+      applyTheme(next);
+    });
+  }
+})();
+</script>
+</body>
+</html>

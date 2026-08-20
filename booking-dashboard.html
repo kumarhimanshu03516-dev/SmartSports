@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Sports Facility Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --court-navy:#101B33;
+    --court-navy-light:#1D2E56;
+    --court-navy-deep:#0A1226;
+    --chalk:#F6F4EE;
+    --line-white:#ffffff;
+    --whistle-orange:#FF6B35;
+    --whistle-orange-dark:#D6491F;
+    --turf-green:#17845F;
+    --turf-green-light:#E3F3EC;
+    --amber:#F2B705;
+    --amber-dark:#B88600;
+    --booked-blue:#2E6FE0;
+    --booked-blue-light:#E8F0FE;
+    --slate:#66707E;
+    --border:#E3E1DA;
+    --shadow-sm:0 1px 3px rgba(10,18,38,.08);
+    --shadow-md:0 10px 28px rgba(10,18,38,.14);
+    --radius:10px;
+    --transition:.2s ease;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family:'Work Sans',Arial,sans-serif;
+    margin:0;
+    padding:0 0 60px;
+    background:var(--chalk);
+    color:var(--court-navy);
+  }
+  a { text-decoration:none; }
+
+  /* ---- Top nav ---- */
+  .top-nav { display:flex; align-items:center; justify-content:space-between; padding:14px 28px; background:var(--court-navy-deep); }
+  .top-nav-left { display:flex; align-items:center; gap:12px; }
+  .top-nav-actions { display:flex; align-items:center; gap:8px; }
+  .logo { height:40px; width:auto; border-radius:6px; }
+  .brand-name { font-family:'Oswald',sans-serif; font-weight:600; font-size:.95rem; letter-spacing:.04em; text-transform:uppercase; color:var(--line-white); }
+  .home-link { color:rgba(255,255,255,.85); font-family:'Oswald',sans-serif; font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em; padding:9px 14px; border-radius:6px; transition:var(--transition); }
+  .home-link:hover { background:rgba(255,255,255,0.1); color:var(--line-white); }
+  .theme-toggle {
+    width:38px; height:38px; border:1px solid rgba(255,255,255,.18); border-radius:50%;
+    background:rgba(255,255,255,.08); color:#fff; cursor:pointer; font-size:1rem;
+    display:inline-flex; align-items:center; justify-content:center; transition:var(--transition);
+  }
+  .theme-toggle:hover { background:rgba(255,255,255,.16); transform:translateY(-1px); }
+  .theme-toggle:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+
+  /* ---- Scoreboard header ---- */
+  .scoreboard {
+    background:
+      radial-gradient(ellipse 800px 420px at 85% -20%, rgba(242,183,5,0.10), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px),
+      linear-gradient(180deg, var(--court-navy) 0%, var(--court-navy-light) 100%);
+    padding:36px 20px 30px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:5px solid var(--whistle-orange);
+  }
+  .scoreboard-inner {
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+    position:relative;
+  }
+  .kicker {
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin:0 0 8px;
+  }
+  .kicker::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--whistle-orange); box-shadow:0 0 0 3px rgba(255,107,53,.25); }
+  h1 {
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    font-size:2.35rem;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    color:var(--line-white);
+    margin:0;
+    line-height:1.05;
+  }
+  .week-clock {
+    font-family:'Space Mono',monospace;
+    color:rgba(255,255,255,0.65);
+    font-size:0.85rem;
+    text-align:right;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:8px;
+    padding:10px 16px;
+  }
+  .week-clock strong {
+    display:block;
+    font-size:1.5rem;
+    color:var(--amber);
+    letter-spacing:0.04em;
+  }
+
+  /* ---- Legend ---- */
+  .legend {
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    margin:24px auto 24px;
+    font-size:0.82rem;
+    font-family:'Work Sans',sans-serif;
+    color:var(--court-navy);
+    flex-wrap:wrap;
+    padding:14px 20px;
+    max-width:640px;
+    background:var(--line-white);
+    border:1px solid var(--border);
+    border-radius:999px;
+    box-shadow:var(--shadow-sm);
+  }
+  .legend div { display:flex; align-items:center; gap:8px; font-weight:600; }
+  .smart-status { max-width:1100px; margin:0 auto 22px; padding:0 20px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .status-card { background:var(--line-white); border:1px solid var(--border); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow-sm); }
+  .status-label { display:block; color:var(--slate); font-family:'Space Mono',monospace; font-size:.65rem; letter-spacing:.08em; text-transform:uppercase; }
+  .status-card strong { display:block; color:var(--court-navy); font-family:'Oswald',sans-serif; font-size:1.15rem; margin:5px 0; text-transform:uppercase; }
+  .status-card p { margin:0; color:var(--slate); font-size:.82rem; line-height:1.45; }
+  .status-good { color:var(--turf-green) !important; }
+  .status-alert { color:var(--whistle-orange) !important; }
+  .command-grid { max-width:1100px; margin:0 auto 22px; padding:0 20px; display:grid; grid-template-columns:1.25fr repeat(3,1fr); gap:14px; }
+  .command-card { min-height:126px; padding:18px; background:var(--line-white); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-sm); }
+  .command-card.primary { background:linear-gradient(135deg,var(--court-navy),var(--court-navy-light)); border-color:transparent; color:#fff; }
+  .command-kicker { display:block; font-family:'Space Mono',monospace; font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; color:var(--slate); }
+  .command-card.primary .command-kicker { color:rgba(255,255,255,.65); }
+  .command-card strong { display:block; margin:7px 0 5px; font-family:'Oswald',sans-serif; font-size:1.15rem; text-transform:uppercase; color:var(--court-navy); }
+  .command-card.primary strong { color:#fff; font-size:1.35rem; }
+  .command-card p { margin:0; font-size:.8rem; line-height:1.45; color:var(--slate); }
+  .command-card.primary p { color:rgba(255,255,255,.76); }
+  .energy-compare { margin-top:2px; display:flex; flex-direction:column; gap:5px; }
+  .energy-row { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:.72rem; color:var(--court-navy); line-height:1.3; }
+  .energy-row .energy-label { color:var(--slate); }
+  .energy-row .energy-value { font-family:'Space Mono',monospace; font-weight:700; white-space:nowrap; }
+  .energy-row.consolidated .energy-label,
+  .energy-row.consolidated .energy-value { color:var(--turf-green); }
+  .energy-save { margin-top:1px; padding-top:6px; border-top:1px dashed var(--border); font-family:'Oswald',sans-serif; font-weight:700; font-size:.78rem; color:var(--turf-green); text-align:left; letter-spacing:.02em; }
+  .progress-line { height:7px; overflow:hidden; margin-top:14px; border-radius:999px; background:rgba(255,255,255,.2); }
+  .progress-line span { display:block; width:0; height:100%; border-radius:inherit; background:var(--amber); transition:width .4s ease; }
+  .metric-dot { display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; background:var(--turf-green); }
+  .ai-panel { max-width:1100px; margin:0 auto 24px; padding:22px; background:linear-gradient(120deg,var(--court-navy),var(--court-navy-light)); border-radius:var(--radius); color:#fff; }
+  .ai-panel h2 { font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:1.3rem; margin:0 0 6px; }
+  .ai-panel > p { color:rgba(255,255,255,.72); margin:0 0 16px; font-size:.9rem; }
+  .ai-controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .ai-controls select { min-width:220px; padding:10px 12px; border:1px solid rgba(255,255,255,.35); border-radius:6px; color:var(--court-navy); font:inherit; }
+  .ai-button { border:0; border-radius:6px; background:var(--amber); color:var(--court-navy-deep); padding:11px 16px; cursor:pointer; font-family:'Oswald',sans-serif; font-size:.85rem; font-weight:600; letter-spacing:.03em; text-transform:uppercase; }
+  .ai-result { margin-top:16px; padding:14px; border-radius:6px; background:rgba(255,255,255,.1); display:none; }
+  .ai-result strong { color:var(--amber); }
+  .ai-result button { margin-left:10px; }
+
+  /* ---- Demand forecast panel ---- */
+  .forecast-result { margin-top:16px; padding:16px; border-radius:8px; background:rgba(255,255,255,.1); display:none; }
+  .forecast-meta { font-family:'Space Mono',monospace; font-size:.7rem; color:rgba(255,255,255,.65); margin:0 0 4px; }
+  .forecast-result h3 { font-family:'Oswald',sans-serif; font-weight:600; font-size:.85rem; letter-spacing:.05em; text-transform:uppercase; color:var(--amber); margin:16px 0 10px; }
+  .forecast-result h3:first-of-type { margin-top:2px; }
+  .forecast-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .forecast-card { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:8px; padding:12px 14px; }
+  .forecast-card .fc-cat { display:block; font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.6); margin-bottom:4px; }
+  .forecast-card strong { display:block; font-family:'Oswald',sans-serif; font-size:.98rem; text-transform:uppercase; margin-bottom:8px; color:#fff; }
+  .forecast-card .fc-metric { font-size:.8rem; color:rgba(255,255,255,.82); line-height:1.5; }
+  .forecast-card .fc-metric b { color:var(--amber); }
+  body.dark-mode .forecast-result { background:rgba(255,255,255,.07); }
+  .color-box {
+    width:14px; height:14px; border-radius:4px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+  }
+
+  /* ---- Live occupancy sensors ---- */
+  .sensor-panel { max-width:1100px; margin:0 auto 24px; padding:0 20px; }
+  .sensor-panel-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+  .sensor-panel-head h2 { font-size:1.3rem; margin:0; text-align:left; }
+  .sensor-live-dot { display:inline-flex; align-items:center; gap:7px; font-family:'Space Mono',monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--slate); }
+  .sensor-panel-note { max-width:1100px; margin:0 0 14px; font-size:.82rem; color:var(--slate); }
+  body.dark-mode .sensor-panel-note { color:#B7C0CC; }
+  .pulse-dot { width:8px; height:8px; border-radius:50%; background:var(--turf-green); animation:sensorPulse 1.8s infinite; }
+  @keyframes sensorPulse { 0%{box-shadow:0 0 0 0 rgba(23,132,95,.45);} 70%{box-shadow:0 0 0 8px rgba(23,132,95,0);} 100%{box-shadow:0 0 0 0 rgba(23,132,95,0);} }
+  .sensor-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .sensor-card { background:var(--line-white); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow-sm); transition:var(--transition); }
+  .sensor-card-alert { border-color:var(--whistle-orange); box-shadow:0 0 0 1px var(--whistle-orange), var(--shadow-md); }
+  .sensor-card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; gap:8px; }
+  .sensor-cat-name { font-family:'Oswald',sans-serif; font-weight:600; font-size:.95rem; text-transform:uppercase; letter-spacing:.03em; color:var(--court-navy); }
+  .sensor-badge { font-family:'Space Mono',monospace; font-size:.66rem; font-weight:700; letter-spacing:.02em; padding:4px 9px; border-radius:999px; background:var(--turf-green-light); color:var(--turf-green); white-space:nowrap; }
+  .sensor-badge-warn { background:#FFF3D6; color:var(--amber-dark); }
+  .sensor-badge-alert { background:#FDE3DA; color:var(--whistle-orange-dark); }
+  .sensor-metrics { display:flex; justify-content:space-between; gap:8px; margin-bottom:14px; }
+  .sensor-metric { flex:1; }
+  .sensor-metric span { display:block; font-family:'Space Mono',monospace; font-size:.6rem; letter-spacing:.05em; text-transform:uppercase; color:var(--slate); margin-bottom:3px; }
+  .sensor-metric strong { font-family:'Oswald',sans-serif; font-size:1.05rem; color:var(--court-navy); }
+  .sensor-bar { position:relative; height:9px; border-radius:999px; background:var(--turf-green-light); margin:0 0 12px; }
+  .sensor-bar-fill { display:block; height:100%; width:0; border-radius:999px; background:var(--turf-green); transition:width .5s ease, background .3s ease; }
+  .sensor-bar-fill.sensor-bar-warn { background:var(--amber); }
+  .sensor-bar-fill.sensor-bar-alert { background:var(--whistle-orange); }
+  .sensor-bar-capacity { position:absolute; top:-3px; width:2px; height:15px; background:var(--court-navy); opacity:.55; }
+  .sensor-bar-capacity::after { content:"cap"; position:absolute; top:-15px; left:50%; transform:translateX(-50%); font-family:'Space Mono',monospace; font-size:.55rem; color:var(--slate); }
+  .sensor-note { margin:0; font-size:.78rem; color:var(--slate); line-height:1.5; }
+  body.dark-mode .sensor-card { background:#151F33; border-color:#2A3854; }
+  body.dark-mode .sensor-cat-name,
+  body.dark-mode .sensor-metric strong,
+  body.dark-mode .sensor-panel-head h2 { color:#F4F7FB; }
+  body.dark-mode .sensor-metric span,
+  body.dark-mode .sensor-note,
+  body.dark-mode .sensor-live-dot { color:#B7C0CC !important; }
+  body.dark-mode .sensor-bar { background:rgba(255,255,255,.1); }
+  body.dark-mode .sensor-badge { background:rgba(77,210,157,.16); color:#4DD29D; }
+  body.dark-mode .sensor-badge-warn { background:rgba(242,183,5,.18); color:#F2B705; }
+  body.dark-mode .sensor-badge-alert { background:rgba(255,107,53,.2); color:#FF9166; }
+  @media (max-width:720px) { .sensor-grid { grid-template-columns:1fr; } }
+
+  /* ---- Category tabs ---- */
+  .category-tabs { display:flex; justify-content:center; gap:10px; margin:20px 0 22px; flex-wrap:wrap; }
+  .tab-btn {
+    font-family:'Oswald',sans-serif; font-weight:600; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase;
+    background:var(--line-white); color:var(--court-navy); border:1px solid var(--border);
+    padding:10px 22px; border-radius:999px; cursor:pointer; transition:var(--transition);
+  }
+  .tab-btn:hover { border-color:var(--turf-green); color:var(--turf-green); }
+  .tab-btn.active { background:var(--court-navy); color:#fff; border-color:var(--court-navy); box-shadow:var(--shadow-sm); }
+
+  /* ---- Calendar grid ---- */
+  .calendar {
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:6px;
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  .day-column {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+
+  .day-header {
+    background:var(--court-navy);
+    color:var(--line-white);
+    padding:12px 6px;
+    text-align:center;
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    border-radius:6px 6px 0 0;
+    border-bottom:3px solid var(--whistle-orange);
+  }
+
+  .slot {
+    background:var(--line-white);
+    border:1px solid var(--border);
+    border-radius:4px;
+    min-height:78px;
+    padding:7px;
+    position:relative;
+    transition:var(--transition);
+  }
+  .slot:hover {
+    border-color:var(--turf-green);
+    box-shadow:var(--shadow-sm);
+  }
+  .slot[style*="cursor: pointer"]:active {
+    transform:scale(0.98);
+  }
+
+  .slot .time {
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    color:var(--slate);
+    letter-spacing:0.02em;
+  }
+
+  /* free slot affordance */
+  .slot:not(:has(.booking)) {
+    background-image: repeating-linear-gradient(
+      -45deg, transparent 0 9px, rgba(23,132,95,0.07) 9px 10px
+    );
+  }
+  .slot:not(:has(.booking))::after {
+    content:"+ book";
+    position:absolute;
+    bottom:6px; right:8px;
+    font-family:'Space Mono',monospace;
+    font-size:0.65rem;
+    font-weight:700;
+    color:var(--turf-green);
+    opacity:0;
+    transition:opacity 0.15s ease;
+  }
+  .slot:not(:has(.booking)):hover::after { opacity:1; }
+
+  .booking {
+    color:#fff;
+    padding:7px 8px;
+    border-radius:4px;
+    font-size:0.74rem;
+    font-weight:600;
+    margin-top:6px;
+    cursor:pointer;
+    line-height:1.3;
+    background:var(--turf-green);
+    transition:var(--transition);
+  }
+  .booking:hover { filter:brightness(1.1); box-shadow:var(--shadow-sm); }
+  .booking.reserved {
+    background:var(--court-navy);
+  }
+  .booking.pending {
+    background:var(--whistle-orange);
+    cursor:pointer;
+  }
+  .booking.pending::before {
+    content:"● ";
+    font-size:0.6rem;
+  }
+  .booking.student {
+   background:var(--booked-blue);
+  }
+
+  footer {
+    max-width:1100px;
+    margin:34px auto 0;
+    padding:0 20px;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    color:var(--slate);
+    text-align:center;
+  }
+
+  .fairness-profile{max-width:1100px;margin:22px auto 0;padding:18px 20px;background:var(--line-white);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-sm);}
+  .fairness-profile-main{display:flex;justify-content:space-between;align-items:center;gap:18px;}
+  .fairness-profile h2{margin:0;font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.35rem;}
+  .fairness-profile p{margin:4px 0 0;color:var(--slate);font-size:.82rem;}
+  .fairness-score-box{min-width:130px;text-align:right;}
+  .fairness-score-box span{display:block;color:var(--slate);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;}
+  .fairness-score-box strong{font-family:'Space Mono',monospace;font-size:1.35rem;}
+  .fairness-meter{height:8px;background:#E8E8E3;border-radius:999px;overflow:hidden;margin-top:14px;}
+  .fairness-meter span{display:block;height:100%;width:100%;background:var(--turf-green);transition:width .3s ease;}
+  .fairness-explanation{font-family:'Space Mono',monospace!important;font-size:.7rem!important;}
+  body.dark-mode .fairness-profile{background:#151F33;border-color:#2A3854;}
+  body.dark-mode .fairness-profile p,.dark-mode .fairness-score-box span{color:#B7C0CC;}
+  @media(max-width:620px){.fairness-profile-main{align-items:flex-start;flex-direction:column;}.fairness-score-box{text-align:left;min-width:auto;}}
+  body.dark-mode { background:#0E1526; color:#F4F7FB; }
+  body.dark-mode .legend,
+  body.dark-mode .status-card,
+  body.dark-mode .energy-row .energy-label { color:#B7C0CC; }
+  body.dark-mode .energy-save { border-color:#2A3854; }
+  body.dark-mode .command-card,
+  body.dark-mode .slot { background:#151F33; border-color:#2A3854; box-shadow:0 1px 3px rgba(0,0,0,.28); }
+  body.dark-mode .legend { background:#151F33; border-color:#2A3854; box-shadow:0 1px 3px rgba(0,0,0,.28); }
+  body.dark-mode .status-card strong,
+  body.dark-mode .command-card strong { color:#F4F7FB; }
+  body.dark-mode .status-label,
+  body.dark-mode .status-card p,
+  body.dark-mode .command-kicker,
+  body.dark-mode .command-card p,
+  body.dark-mode .slot .time,
+  body.dark-mode footer,
+  body.dark-mode p[style] { color:#B7C0CC !important; }
+  body.dark-mode .command-card.primary { background:linear-gradient(135deg,#0A1226,#1D2E56); }
+  body.dark-mode .tab-btn { background:#151F33; color:#F4F7FB; border-color:#2A3854; }
+  body.dark-mode .tab-btn.active { background:#F2B705; color:#0A1226; border-color:#F2B705; }
+  body.dark-mode .slot:not(:has(.booking)) { background-image:repeating-linear-gradient(-45deg, transparent 0 9px, rgba(77,210,157,.09) 9px 10px); }
+  body.dark-mode .ai-panel { background:linear-gradient(120deg,#0A1226,#1D2E56); }
+  body.dark-mode .scoreboard {
+    background:
+      radial-gradient(ellipse 800px 420px at 85% -20%, rgba(242,183,5,0.15), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 26px),
+      linear-gradient(180deg, #0A1226 0%, #1D2E56 100%);
+  }
+  body.dark-mode .forecast-result { background:rgba(255,255,255,.07); }
+  body.dark-mode .ai-controls select { background:#0F1728; color:#F4F7FB; border-color:#3B4B68; }
+  body.dark-mode .ai-result { background:rgba(255,255,255,.08); }
+
+  @media (max-width:720px) {
+    .calendar { grid-template-columns:repeat(7,minmax(70px,1fr)); overflow-x:auto; }
+    h1 { font-size:1.6rem; }
+    .week-clock { text-align:left; }
+    .smart-status { grid-template-columns:1fr; }
+    .command-grid { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:480px) {
+    .top-nav { padding:12px 16px; }
+    .logo { height:32px; }
+    .command-grid { grid-template-columns:1fr; }
+  }
+
+  /* ===== SYMMETRICAL DASHBOARD LAYOUT ===== */
+  :root { --content-width:1100px; --grid-gap:16px; }
+
+  .legend,
+  .smart-status,
+  .sensor-panel,
+  .fairness-profile,
+  .command-grid,
+  .calendar,
+  footer { max-width:var(--content-width); }
+
+  .smart-status {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:var(--grid-gap);
+    align-items:stretch;
+  }
+  .smart-status .command-card,
+  .command-grid .command-card {
+    height:100%;
+    min-width:0;
+  }
+
+  .command-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:var(--grid-gap);
+    align-items:stretch;
+  }
+  .command-grid .command-card {
+    min-height:142px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+  }
+  .command-grid .command-card p { min-height:42px; }
+  .command-grid .energy-compare { margin-top:auto; }
+
+  .sensor-panel { padding:0 20px; }
+  .sensor-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:var(--grid-gap);
+    align-items:stretch;
+  }
+  .sensor-card { min-height:190px; display:flex; flex-direction:column; }
+  .sensor-note { margin-top:auto; }
+
+  .fairness-profile {
+    margin-top:0;
+    margin-bottom:24px;
+    padding:20px;
+  }
+  .fairness-profile-main { min-height:66px; }
+
+  .ai-grid {
+    max-width:var(--content-width);
+    margin:0 auto 24px;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:var(--grid-gap);
+    align-items:stretch;
+  }
+  .ai-grid .ai-panel {
+    max-width:none;
+    margin:0;
+    min-width:0;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+  }
+  .ai-grid .ai-result,
+  .ai-grid .forecast-result { margin-top:auto; }
+
+  .category-tabs {
+    max-width:var(--content-width);
+    margin:2px auto 22px;
+    padding:0 20px;
+  }
+  .tab-btn { min-width:150px; text-align:center; }
+
+  .calendar {
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:8px;
+    padding:0 20px;
+  }
+  .day-column { min-width:0; }
+  .day-header { min-height:48px; display:flex; align-items:center; justify-content:center; }
+  .slot { min-height:82px; }
+
+  .section-title { max-width:var(--content-width); margin:0 auto 12px; padding:0 20px; }
+  .section-title h2 { margin:0; font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:1.2rem; }
+
+  @media (max-width:900px) {
+    .command-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ai-grid { grid-template-columns:1fr; }
+  }
+
+  @media (max-width:720px) {
+    .smart-status { grid-template-columns:1fr; }
+    .sensor-grid { grid-template-columns:1fr; }
+    .calendar { grid-template-columns:repeat(7,minmax(78px,1fr)); overflow-x:auto; }
+    .ai-grid { padding:0 16px; }
+  }
+
+  @media (max-width:480px) {
+    .command-grid { grid-template-columns:1fr; }
+    .calendar { padding:0 12px; }
+    .category-tabs { padding:0 12px; }
+    .tab-btn { min-width:110px; flex:1; }
+  }
+
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="top-nav-left">
+    <img class="logo" src="https://static1.squarespace.com/static/57713a8e2994cae381dd86fe/t/5a06f38af9619a1bb0d41f1a/1510405003944/SOA-PNG.png?format=1500w" alt="Logo">
+    <span class="brand-name">SOA Smart Sports</span>
+  </div>
+  <div class="top-nav-actions">
+    <a href="index.html" class="home-link">Home</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">☾</button>
+  </div>
+</nav>
+
+<div class="scoreboard">
+  <div class="scoreboard-inner">
+    <div>
+      <p class="kicker">Live facility command centre</p>
+      <h1>SOA Smart Sports</h1>
+    </div>
+    <div class="week-clock">This week<strong>Mon – Sun · 8:00–19:00</strong></div>
+  </div>
+</div>
+
+<div class="legend">
+  <div><span class="color-box" style="background:#17845F;"></span> Open Slot</div>
+  <div><span class="color-box" style="background:#101B33;"></span> Reserved (Group)</div>
+  <div><span class="color-box" style="background:#2E6FE0;"></span> Booked</div>
+</div>
+
+ <!-- /*---------- Smart status cards ke inside background me command-grid ka inside background match kr diye hai, done ke inside ke class ka naam same rakh ke, which is command-card---------- */  -->
+
+<section class="smart-status" aria-label="Smart facility updates">
+  <article class="command-card"><span class="status-label">Demand forecast</span><strong id="demandStatus">Calculating…</strong><p id="demandDetail">Analysing this week's booking pattern.</p></article>
+  <article class="command-card"><span class="status-label">Safety occupancy</span><strong id="safetyStatus">Checking…</strong><p id="safetyDetail">Sensor-style occupancy guidance for the busiest space.</p></article>
+  <article class="command-card"><span class="status-label">Bhubaneswar live weather</span><strong id="weatherStatus">Loading weather…</strong><p id="weatherDetail">Checking live conditions for outdoor facilities.</p></article>
+</section>
+
+<section class="sensor-panel" aria-label="Live occupancy sensors">
+  <div class="sensor-panel-head">
+    <div>
+      <p class="kicker" style="margin:0 0 6px;">Simulated IoT feed</p>
+      <h2>Live Occupancy Sensors</h2>
+    </div>
+    <span class="sensor-live-dot"><span class="pulse-dot"></span>Live · updates every 4s</span>
+  </div>
+  <p class="sensor-panel-note">These readings are a <strong>simulated sensor feed</strong> (booking data + randomized drift/noise), standing in for a real per-space people-counter — e.g. BLE/IR headcount sensors at entrances, or a lightweight CV headcount model on an existing camera feed. Same UI and capacity-alert logic either way; only the data source would change.</p>
+  <div class="sensor-grid" id="sensorGrid"></div>
+</section>
+
+<section class="fairness-profile" aria-label="Fair access profile">
+  <div class="fairness-profile-main">
+    <div><p class="kicker" style="margin:0 0 6px;">Fair access profile</p><h2 id="profileName">Community user</h2><p id="profileType">User type: Student</p></div>
+    <div class="fairness-score-box"><span>Access parity</span><strong id="fairnessScore">100%</strong></div>
+  </div>
+  <div class="fairness-meter"><span id="fairnessMeterFill"></span></div>
+  <p id="fairnessExplanation" class="fairness-explanation">Calculating recent access…</p>
+</section>
+
+<section class="command-grid" aria-label="Facility command centre">
+  <article class="command-card"><span class="command-kicker">Today's facility readiness</span><strong id="readinessStatus">Preparing insights…</strong><p>One view of bookings, safety, weather and efficient operations.</p><div class="progress-line"><span id="readinessProgress"></span></div></article>
+  <article class="command-card"><span class="command-kicker">Live occupancy</span><strong id="commandOccupancy">—</strong><p><span class="metric-dot"></span>Updated from active facility bookings.</p></article>
+  <article class="command-card"><span class="command-kicker">Fair access</span><strong id="fairAccessStatus">2/day · 6/7 days</strong><p id="fairAccessDetail">Same base limits + measured access parity.</p></article>
+  <article class="command-card"><span class="command-kicker">Energy optimization</span><strong id="energyWindow">Calculating…</strong><div class="energy-compare" id="energyCompare"></div></article>
+</section>
+
+<p style="max-width:1100px;margin:0 auto 20px;padding:0 20px;color:var(--slate);font-size:.82rem;text-align:center;">Inclusive access: every booking follows transparent limits for SOA students, women, persons with disabilities and community users.</p>
+<p style="max-width:1100px;margin:0 auto 20px;padding:0 20px;color:var(--slate);font-size:.78rem;text-align:center;">Demo scope: auth is server-backed; bookings and fairness history are stored locally in this browser (not yet a shared database), so they won't sync across devices — see README.</p>
+
+<div class="ai-grid" aria-label="AI planning tools">
+<section class="ai-panel" aria-label="AI booking assistant">
+  <h2>SOA Smart Slot Assistant</h2>
+  <p>Choose what matters most. The explainable AI model scores open slots from live booking patterns and peak-hour demand.</p>
+  <div class="ai-controls">
+    <select id="aiGoal" aria-label="Booking priority">
+      <option value="quiet">Avoid crowds</option>
+      <option value="energy">Choose an energy-efficient time</option>
+      <option value="accessible">Prefer accessible daytime timing</option>
+      <option value="fair">Support fair load distribution</option>
+    </select>
+    <button class="ai-button" type="button" id="askAi">Find my best slot</button>
+  </div>
+  <div class="ai-result" id="aiResult" aria-live="polite"></div>
+</section>
+
+<section class="ai-panel" aria-label="AI demand forecast">
+  <h2>AI Demand Forecast</h2>
+  <p>Forecasts next week's demand per slot from this facility's booking history, using a lightweight, explainable time-series model — a recency-weighted seasonal average plus a linear trend correction (not a black-box ML model).</p>
+  <div class="ai-controls">
+    <select id="forecastWindow" aria-label="History window used for forecasting">
+      <option value="7">Past 7 days of history</option>
+      <option value="30" selected>Past 30 days of history</option>
+    </select>
+    <button class="ai-button" type="button" id="askForecast">Generate 7‑day forecast</button>
+  </div>
+  <div class="forecast-result" id="forecastResult" aria-live="polite"></div>
+</section>
+</div>
+
+<div class="category-tabs">
+  <button class="tab-btn active" data-category="courts">Courts</button>
+  <button class="tab-btn" data-category="fields">Fields</button>
+  <button class="tab-btn" data-category="gyms">Gyms</button>
+</div>
+
+<div class="calendar" id="calendar-courts"></div>
+<div class="calendar" id="calendar-fields" style="display:none;"></div>
+<div class="calendar" id="calendar-gyms" style="display:none;"></div>
+
+<footer>Tap an open slot to book · max 2 bookings per day</footer>
+
+<script>
+(function(){
+  const key = 'soaDarkMode';
+  const button = document.querySelector('.theme-toggle');
+  function applyTheme(isDark){
+    document.body.classList.toggle('dark-mode', isDark);
+    if(button){
+      button.textContent = isDark ? '☀' : '☾';
+      button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  applyTheme(localStorage.getItem(key) === 'true');
+  if(button){
+    button.addEventListener('click', () => {
+      const next = !document.body.classList.contains('dark-mode');
+      localStorage.setItem(key, String(next));
+      applyTheme(next);
+    });
+  }
+})();
+
+/* ---------- SHARED DATA ---------- */
+const groups = ['Youth Soccer', 'Senior Fitness', 'Women\'s League'];
+const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+// The dashboard may be opened from Python's server OR from VS Code Live Server.
+// Always send AI requests to the Python API (app.py, served on port 8000) so a
+// Live Server HTML fallback page can never be mistaken for JSON.
+const API_BASE = 'http://127.0.0.1:8000';
+
+async function apiFetch(path, options = {}) {
+  const response = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {})
+    }
+  });
+  return response;
+}
+
+async function parseApiResponse(response) {
+  const contentType = response.headers.get('content-type') || '';
+  const text = await response.text();
+  if (!contentType.toLowerCase().includes('application/json')) {
+    throw new Error(
+      `Python API returned a non-JSON response (HTTP ${response.status}). Make sure the NEW app.py is running on port 8765.`
+    );
+  }
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error('Python API returned invalid JSON. Restart app.py and try again.');
+  }
+}
+const hours = Array.from({length:12}, (_,i)=>i+8); // 8‑19
+const categories = ['courts','fields','gyms'];
+
+function generateEmptyCategory(){
+  const data = {};
+  days.forEach(d=>{
+    data[d] = {};
+    hours.forEach(h=>{ data[d][h] = {type:'free'}; });
+  });
+  return data;
+}
+function loadAll(){
+  const all = {};
+  categories.forEach(cat=>{
+    const stored = localStorage.getItem('facilityOccupancy_' + cat);
+    if(stored){
+      all[cat] = JSON.parse(stored);
+    } else {
+      // generate default mock data per category
+      const data = {};
+      days.forEach(d=>{
+        data[d] = {};
+        hours.forEach(h=>{
+          const rnd = Math.random();
+          if (rnd < 0.15) data[d][h] = {type:'reserved', group: groups[Math.floor(Math.random()*groups.length)]};
+          else if (rnd < 0.25) data[d][h] = {type:'booked', user:'You'};
+          else data[d][h] = {type:'free'};
+        });
+      });
+      all[cat] = data;
+    }
+  });
+  return all;
+}
+function saveCategory(cat){
+  localStorage.setItem('facilityOccupancy_' + cat, JSON.stringify(occupancies[cat]));
+}
+
+/* occupancy per category */
+let occupancies = loadAll();
+let currentCategory = 'courts';
+
+/* ---------- BOOKING HISTORY (for demand forecasting) ---------- */
+/* Typical weekly demand pattern per category, used only to synthesise a
+   30‑day booking history so the forecast model has real data to learn
+   from. Live bookings made in the app do not change this history — it
+   represents "past" activity, distinct from this week's live calendar. */
+function typicalDemand(cat, dayLabel, hour){
+  const weekend = (dayLabel === 'Sat' || dayLabel === 'Sun');
+  let base;
+  if (cat === 'gyms') {
+    base = (hour <= 9 || hour >= 17) ? 0.62 : 0.28;
+    if (weekend) base -= 0.08;
+  } else if (cat === 'fields') {
+    base = weekend ? 0.55 : 0.35;
+    if (hour >= 16 && hour <= 19) base += 0.15;
+  } else { // courts
+    base = (hour >= 17 && hour <= 19) ? 0.7 : (hour >= 12 && hour <= 15) ? 0.22 : 0.4;
+    if (weekend) base += 0.1;
+  }
+  return Math.max(0.05, Math.min(0.9, base));
+}
+const JS_DAY_LABELS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function generateSyntheticHistory(cat){
+  const history = [];
+  for (let daysAgo = 1; daysAgo <= 30; daysAgo++){
+    const date = new Date();
+    date.setDate(date.getDate() - daysAgo);
+    const dayLabel = JS_DAY_LABELS[date.getDay()];
+    hours.forEach(hour => {
+      const prob = typicalDemand(cat, dayLabel, hour);
+      history.push({ day: dayLabel, hour, recency: daysAgo, occupied: Math.random() < prob ? 1 : 0 });
+    });
+  }
+  return history;
+}
+function ensureHistory(cat){
+  const key = 'facilityHistory_' + cat;
+  const stored = localStorage.getItem(key);
+  if (stored) {
+    try { return JSON.parse(stored); } catch (e) { /* fall through and regenerate */ }
+  }
+  const history = generateSyntheticHistory(cat);
+  localStorage.setItem(key, JSON.stringify(history));
+  return history;
+}
+/* ---------- USER PROFILE + ALGORITHMIC FAIRNESS ---------- */
+const FAIRNESS_WINDOW_DAYS = 7;
+const FAIRNESS_MAX_BOOKINGS = 6;
+const FAIRNESS_MAX_DAILY = 2;
+// Transparent, fixed priority weight for PwD users, on top of the recency-
+// based fairness bonus every user type already gets. This is what actually
+// moves PwD users up the AI recommendation ranking and is surfaced in the
+// fairness explanation + the recommendation's own "reasons" — not a silent
+// multiplier. Combined bonus is still capped (see fairnessStats()).
+const PWD_PRIORITY_BONUS = 0.12;
+const FAIRNESS_BONUS_CAP = 0.3;
+
+function currentProfile(){
+  return {
+    name: sessionStorage.getItem('fs_name') || 'Guest',
+    reg: sessionStorage.getItem('fs_reg') || '',
+    type: sessionStorage.getItem('fs_user_type') || 'Student'
+  };
+}
+
+function getFairnessHistory(){
+  try {
+    const value = JSON.parse(localStorage.getItem('fairnessHistory') || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch(e) {
+    return [];
+  }
+}
+
+function saveFairnessHistory(history){
+  localStorage.setItem('fairnessHistory', JSON.stringify(history));
+}
+
+function cleanupFairnessHistory(){
+  const cutoff = Date.now() - FAIRNESS_WINDOW_DAYS * 86400000;
+  const history = getFairnessHistory().filter(x => Number(x.ts) >= cutoff);
+  saveFairnessHistory(history);
+  return history;
+}
+
+function recordFairnessBooking(category, day, hour){
+  const profile = currentProfile();
+  if (!profile.reg) return;
+
+  const history = cleanupFairnessHistory();
+  history.push({
+    name: profile.name,
+    reg: profile.reg,
+    userType: profile.type,
+    category,
+    day,
+    hour,
+    ts: Date.now()
+  });
+  saveFairnessHistory(history);
+}
+
+function fairnessStats(){
+  const profile = currentProfile();
+  if (!profile.reg) {
+    return { bookingCount: 0, bonus: 0, priorityBonus: 0, windowDays: FAIRNESS_WINDOW_DAYS, userType: profile.type };
+  }
+
+  const cutoff = Date.now() - FAIRNESS_WINDOW_DAYS * 86400000;
+  const recent = getFairnessHistory().filter(
+    x => x.reg === profile.reg && Number(x.ts) >= cutoff
+  );
+
+  // Lower recent usage gets a bounded ranking preference. This is a
+  // transparent parity adjustment, not a hidden demographic multiplier.
+  const utilization = Math.min(1, recent.length / FAIRNESS_MAX_BOOKINGS);
+  const recencyBonus = Math.max(0, Math.min(0.18, (1 - utilization) * 0.18));
+
+  // Fixed accessibility priority weight for PwD users (see PWD_PRIORITY_BONUS
+  // above) — applied regardless of recent usage, since the point of this
+  // weight is guaranteed priority access, not just usage parity.
+  const priorityBonus = profile.type === 'PwD' ? PWD_PRIORITY_BONUS : 0;
+  const bonus = Math.min(FAIRNESS_BONUS_CAP, recencyBonus + priorityBonus);
+
+  return {
+    bookingCount: recent.length,
+    bonus,
+    recencyBonus,
+    priorityBonus,
+    windowDays: FAIRNESS_WINDOW_DAYS,
+    userType: profile.type
+  };
+}
+
+function renderFairnessProfile(){
+  const scoreEl = document.getElementById('fairnessScore');
+  const meterEl = document.getElementById('fairnessMeterFill');
+  const explanationEl = document.getElementById('fairnessExplanation');
+  if (!scoreEl || !meterEl || !explanationEl) return;
+
+  const profile = currentProfile();
+  const stats = fairnessStats();
+  const remaining = Math.max(0, FAIRNESS_MAX_BOOKINGS - stats.bookingCount);
+  const parity = Math.round(100 - (stats.bookingCount / FAIRNESS_MAX_BOOKINGS) * 100);
+
+  scoreEl.textContent = `${parity}%`;
+  meterEl.style.width = `${Math.max(0, Math.min(100, parity))}%`;
+  if (!profile.reg) {
+    explanationEl.textContent = 'Sign in to activate personalised access-parity tracking.';
+  } else if (stats.priorityBonus > 0) {
+    explanationEl.textContent = `${profile.type} · ${stats.bookingCount}/${FAIRNESS_MAX_BOOKINGS} bookings in the rolling ${FAIRNESS_WINDOW_DAYS}-day window · ${remaining} remaining · +${Math.round(stats.priorityBonus * 100)}% PwD priority weighting active in the AI slot recommender`;
+  } else {
+    explanationEl.textContent = `${profile.type} · ${stats.bookingCount}/${FAIRNESS_MAX_BOOKINGS} bookings in the rolling ${FAIRNESS_WINDOW_DAYS}-day window · ${remaining} remaining`;
+  }
+
+  const fairAccessDetail = document.getElementById('fairAccessDetail');
+  if (fairAccessDetail) {
+    fairAccessDetail.textContent = stats.priorityBonus > 0
+      ? 'Same base limits + measured access parity + PwD priority weighting.'
+      : 'Same base limits + measured access parity.';
+  }
+
+  renderAccessibilityNudge(profile);
+}
+
+/* Accessible-hours nudge: for signed-in PwD users, surface a visible banner
+   recommending daytime hours (the same "accessible" window the AI planner's
+   goal option already scores for) and default the planner to that goal, so
+   the priority weighting above isn't the only thing PwD access gets — it's
+   paired with an actual scheduling nudge, not just a backend number. Users
+   can still pick a different goal; this only sets the default. */
+function renderAccessibilityNudge(profile){
+  let banner = document.getElementById('accessibilityNudge');
+  if (profile.type !== 'PwD') {
+    if (banner) banner.remove();
+    return;
+  }
+  if (!banner) {
+    banner = document.createElement('p');
+    banner.id = 'accessibilityNudge';
+    banner.style.cssText = 'max-width:1100px;margin:0 auto 20px;padding:12px 16px;color:var(--court-navy);font-size:.85rem;text-align:center;background:var(--turf-green-light);border:1px solid var(--turf-green);border-radius:8px;';
+    banner.innerHTML = '♿ Accessible-hours priority is on for your account: the AI slot assistant is set to prefer easier-access daytime hours (9:00–16:00) and weighs your recommendations toward less-crowded times. Change the planner goal below any time.';
+    const anchor = document.querySelector('.fairness-profile');
+    if (anchor) anchor.insertAdjacentElement('afterend', banner);
+  }
+  const goalSelect = document.getElementById('aiGoal');
+  if (goalSelect && !goalSelect.dataset.pwdDefaultApplied) {
+    goalSelect.value = 'accessible';
+    goalSelect.dataset.pwdDefaultApplied = 'true';
+  }
+}
+
+function getHistory(cat, windowDays){
+  return ensureHistory(cat).filter(r => r.recency <= windowDays);
+}
+
+function renderSmartStatus(){
+  const slots = categories.flatMap(cat => days.flatMap(day => Object.values(occupancies[cat][day])));
+  const occupied = slots.filter(slot => slot.type !== 'free').length;
+  const percentage = Math.round((occupied / slots.length) * 100);
+  const demand = percentage >= 40 ? 'High demand' : percentage >= 25 ? 'Moderate demand' : 'Low demand';
+  const demandEl = document.getElementById('demandStatus');
+  demandEl.textContent = `${demand} · ${percentage}%`;
+  demandEl.className = percentage >= 40 ? 'status-alert' : 'status-good';
+  document.getElementById('demandDetail').textContent = percentage >= 40 ? 'Try weekday mornings or early afternoons for more space.' : 'Good availability across the week; reserve a slot before peak hours.';
+  const safety = Math.min(92, 34 + percentage);
+  const safetyEl = document.getElementById('safetyStatus');
+  safetyEl.textContent = `${safety}% capacity`;
+  safetyEl.className = safety >= 75 ? 'status-alert' : 'status-good';
+  document.getElementById('safetyDetail').textContent = safety >= 75 ? 'Peak window detected. Consider a quieter time for a safer, more comfortable session.' : 'Occupancy is within the recommended comfort range.';
+  document.getElementById('commandOccupancy').textContent = `${percentage}% in use`;
+  const readiness = Math.max(58, 96 - percentage);
+  document.getElementById('readinessStatus').textContent = `${readiness}% ready`;
+  document.getElementById('readinessProgress').style.width = `${readiness}%`;
+}
+
+/* ---------- Energy optimization (simulated, driven by live occupancy) ----------
+   Explainable model: for every hour we count how many facility categories
+   have at least one non-free slot that hour ("active facilities") and how
+   many total slots are occupied that hour across categories. We scan every
+   3-hour window and pick the one with the lowest average occupied-slot load
+   among windows that still have 2+ facilities running, since that's the
+   scenario where consolidating onto fewer facilities actually saves energy.
+   kWh figures are a simulated per-facility lighting/HVAC draw, not metered
+   data, but they respond to the real booking dataset. */
+function computeEnergyOptimization(){
+  const KWH_BASE = 2.6;        // simulated lighting + HVAC draw per active facility per hour
+  const KWH_PER_BOOKING = 1.1; // simulated extra draw per occupied slot in the window
+  const WINDOW_LEN = 3;        // hours per candidate window
+
+  const hourly = hours.map(h => {
+    const activeCount = categories.filter(cat =>
+      days.some(day => occupancies[cat][day][h] && occupancies[cat][day][h].type !== 'free')
+    ).length;
+    const bookedCount = categories.reduce((sum, cat) =>
+      sum + days.filter(day => occupancies[cat][day][h] && occupancies[cat][day][h].type !== 'free').length, 0);
+    return { hour: h, activeCount, bookedCount };
+  });
+
+  function bestWindow(requireMultiFacility){
+    let best = null;
+    for(let i = 0; i <= hourly.length - WINDOW_LEN; i++){
+      const slice = hourly.slice(i, i + WINDOW_LEN);
+      const avgBooked = slice.reduce((s,x)=>s+x.bookedCount,0) / WINDOW_LEN;
+      const avgActive = slice.reduce((s,x)=>s+x.activeCount,0) / WINDOW_LEN;
+      if(requireMultiFacility && avgActive < 2) continue;
+      if(!best || avgBooked < best.avgBooked){
+        best = { start: slice[0].hour, end: slice[slice.length-1].hour + 1, avgBooked, avgActive };
+      }
+    }
+    return best;
+  }
+
+  const best = bestWindow(true) || bestWindow(false);
+  const activeFacilities = Math.max(1, Math.round(best.avgActive));
+  const consolidatedFacilities = Math.max(1, Math.min(activeFacilities - 1, 2));
+  const currentUsage = activeFacilities * WINDOW_LEN * KWH_BASE + best.avgBooked * KWH_PER_BOOKING;
+  const consolidatedUsage = consolidatedFacilities * WINDOW_LEN * KWH_BASE + best.avgBooked * KWH_PER_BOOKING * (consolidatedFacilities / activeFacilities);
+  const saving = currentUsage > 0 ? ((currentUsage - consolidatedUsage) / currentUsage) * 100 : 0;
+
+  return {
+    windowLabel: `${best.start}:00–${best.end}:00`,
+    activeFacilities, consolidatedFacilities,
+    currentUsage: currentUsage.toFixed(1),
+    consolidatedUsage: consolidatedUsage.toFixed(1),
+    saving: saving.toFixed(1)
+  };
+}
+
+function renderEnergyOptimization(){
+  const e = computeEnergyOptimization();
+  const windowEl = document.getElementById('energyWindow');
+  const compareEl = document.getElementById('energyCompare');
+  if(windowEl) windowEl.textContent = e.windowLabel;
+  if(!compareEl) return;
+  if(e.consolidatedFacilities >= e.activeFacilities){
+    compareEl.innerHTML = `<div class="energy-row"><span class="energy-label">${e.activeFacilities} facility${e.activeFacilities===1?'':'ies'} active</span><span class="energy-value">${e.currentUsage} kWh</span></div>
+      <div class="energy-save" style="color:var(--slate);border-top:none;padding-top:0;">Already at minimum footprint</div>`;
+    return;
+  }
+  compareEl.innerHTML = `<div class="energy-row"><span class="energy-label">${e.activeFacilities} facilities active now</span><span class="energy-value">${e.currentUsage} kWh</span></div>
+    <div class="energy-row consolidated"><span class="energy-label">→ Consolidate to ${e.consolidatedFacilities} facilit${e.consolidatedFacilities===1?'y':'ies'}</span><span class="energy-value">${e.consolidatedUsage} kWh</span></div>
+    <div class="energy-save">Saves ${e.saving}%</div>`;
+}
+renderSmartStatus();
+renderEnergyOptimization();
+
+/* ---------- LIVE OCCUPANCY SENSORS (simulated) ---------- */
+/* HACKATHON NOTE: occupancy sensing here is SIMULATED, not a real sensor
+   feed. "Expected" is the booking-driven occupancy this dashboard already
+   tracks, "Actual sensor" is a noisy synthetic reading (Math.random) that
+   drifts toward "Expected" with occasional random crowding spikes, and
+   "Capacity" is the safe-occupancy threshold for that space. When the
+   synthetic reading crosses capacity, the card flags overcrowding.
+   The alerting logic (thresholds, badge states, "hold new check-ins")
+   is written to be data-source agnostic, so tickSensors() below is the
+   ONLY function that would need to change for a real deployment — swap
+   its body for a fetch/websocket read from one of:
+     - BLE or IR beacon-based people-counters at each entrance, aggregated
+       server-side into a per-space headcount, or
+     - a lightweight CV headcount model (e.g. YOLO-tiny + simple tracking)
+       running on existing security/CCTV camera feeds, sampled every few
+       seconds and exposed via a small inference endpoint.
+   Everything downstream (renderSensorCard, capacity thresholds, alert UI)
+   is already sensor-agnostic and would work unchanged against real data. */
+const SENSOR_CAPACITY = { courts: 80, fields: 75, gyms: 85 };
+const SENSOR_LABELS = { courts: 'Courts', fields: 'Fields', gyms: 'Gyms' };
+let sensorState = {};
+
+function clampPct(v){ return Math.max(3, Math.min(100, v)); }
+
+function expectedOccupancy(cat){
+  const slots = days.flatMap(day => Object.values(occupancies[cat][day]));
+  const occupied = slots.filter(s => s.type !== 'free').length;
+  return Math.round((occupied / slots.length) * 100);
+}
+
+function buildSensorGrid(){
+  const grid = document.getElementById('sensorGrid');
+  grid.innerHTML = categories.map(cat => `
+    <article class="sensor-card" data-sensor-cat="${cat}">
+      <div class="sensor-card-top">
+        <span class="sensor-cat-name">${SENSOR_LABELS[cat]}</span>
+        <span class="sensor-badge" id="sensorBadge-${cat}">Reading…</span>
+      </div>
+      <div class="sensor-metrics">
+        <div class="sensor-metric"><span>Expected</span><strong id="sensorExpected-${cat}">—</strong></div>
+        <div class="sensor-metric"><span>Actual sensor</span><strong id="sensorActual-${cat}">—</strong></div>
+        <div class="sensor-metric"><span>Capacity</span><strong id="sensorCapacity-${cat}">${SENSOR_CAPACITY[cat]}%</strong></div>
+      </div>
+      <div class="sensor-bar">
+        <span class="sensor-bar-capacity" style="left:${SENSOR_CAPACITY[cat]}%"></span>
+        <span class="sensor-bar-fill" id="sensorBar-${cat}"></span>
+      </div>
+      <p class="sensor-note" id="sensorNote-${cat}">Connecting to sensor feed…</p>
+    </article>`).join('');
+  categories.forEach(cat => {
+    sensorState[cat] = clampPct(expectedOccupancy(cat) + (Math.random() * 12 - 6));
+  });
+}
+
+function renderSensorCard(cat, expected, actual){
+  const capacity = SENSOR_CAPACITY[cat];
+  const badge = document.getElementById(`sensorBadge-${cat}`);
+  const note = document.getElementById(`sensorNote-${cat}`);
+  const bar = document.getElementById(`sensorBar-${cat}`);
+  const card = document.querySelector(`.sensor-card[data-sensor-cat="${cat}"]`);
+  document.getElementById(`sensorExpected-${cat}`).textContent = `${expected}%`;
+  document.getElementById(`sensorActual-${cat}`).textContent = `${actual}%`;
+  bar.style.width = `${Math.min(actual, 100)}%`;
+
+  if (actual >= capacity) {
+    badge.textContent = '🔴 Overcrowding detected';
+    badge.className = 'sensor-badge sensor-badge-alert';
+    bar.className = 'sensor-bar-fill sensor-bar-alert';
+    note.textContent = `Sensor reading (${actual}%) is above the ${capacity}% capacity threshold. Hold new check-ins until it clears.`;
+    card.classList.add('sensor-card-alert');
+  } else if (actual >= capacity - 10) {
+    badge.textContent = '🟡 Approaching capacity';
+    badge.className = 'sensor-badge sensor-badge-warn';
+    bar.className = 'sensor-bar-fill sensor-bar-warn';
+    note.textContent = `Nearing the ${capacity}% threshold — worth a check before sending more bookings this way.`;
+    card.classList.remove('sensor-card-alert');
+  } else {
+    badge.textContent = '🟢 Normal';
+    badge.className = 'sensor-badge sensor-badge-good';
+    bar.className = 'sensor-bar-fill';
+    note.textContent = 'Within the recommended comfort range.';
+    card.classList.remove('sensor-card-alert');
+  }
+}
+
+function tickSensors(){
+  categories.forEach(cat => {
+    const expected = expectedOccupancy(cat);
+    const pull = (expected - sensorState[cat]) * 0.12; // drifts toward booking-based expectation
+    const noise = (Math.random() * 9 - 4.5);           // per-tick sensor jitter
+    const spike = Math.random() < 0.14 ? Math.random() * 20 : 0; // occasional crowding burst
+    sensorState[cat] = clampPct(sensorState[cat] + pull + noise + spike);
+    renderSensorCard(cat, expected, Math.round(sensorState[cat]));
+  });
+}
+
+buildSensorGrid();
+tickSensors();
+setInterval(tickSensors, 4000);
+
+async function renderWeather(){
+  const status = document.getElementById('weatherStatus');
+  const detail = document.getElementById('weatherDetail');
+  try {
+    const response = await apiFetch('/api/weather');
+    if (!response.ok) throw new Error('Weather service unavailable');
+    const weather = await response.json();
+    status.textContent = weather.temperature === null ? weather.condition : `${weather.temperature}°C · ${weather.condition}`;
+    status.className = weather.outdoor_safe === false ? 'status-alert' : 'status-good';
+    const feels = weather.feels_like === undefined ? '' : ` Feels like ${weather.feels_like}°C · `;
+    const wind = weather.wind === undefined ? '' : ` Wind ${weather.wind} km/h.`;
+    detail.textContent = `${feels}${weather.guidance}${wind}`;
+  } catch (error) {
+    status.textContent = 'Weather unavailable';
+    status.className = 'status-alert';
+    detail.textContent = 'Start the Python server and connect to the internet for live outdoor-sports guidance.';
+  }
+}
+renderWeather();
+
+function serialiseSchedule(){
+  return categories.flatMap(category => days.flatMap(day => hours.map(hour => ({
+    category, day, hour, type: occupancies[category][day][hour].type
+  }))));
+}
+
+async function parseApiResponse(response){
+  const text = await response.text();
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    if (text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')) {
+      throw new Error('The Python API returned an HTML page. Open this dashboard through app.py at http://127.0.0.1:8765/.');
+    }
+    throw new Error(`API returned ${contentType || 'an unknown response'} instead of JSON.`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch(e) {
+    throw new Error('The Python API returned invalid JSON. Restart app.py and try again.');
+  }
+}
+
+document.getElementById('askAi').addEventListener('click', async () => {
+  const button = document.getElementById('askAi');
+  const result = document.getElementById('aiResult');
+  button.textContent = 'Analysing schedule…';
+  button.disabled = true;
+  result.style.display = 'block';
+  result.textContent = 'Using current bookings and demand patterns…';
+  try {
+    const response = await apiFetch('/api/ai/recommendation', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({category: currentCategory, goal: document.getElementById('aiGoal').value, profile: currentProfile(), fairness: fairnessStats(), slots: serialiseSchedule()})
+    });
+    const recommendation = await parseApiResponse(response);
+    if (!response.ok || recommendation.error) throw new Error(recommendation.error || 'Recommendation unavailable');
+    const slot = recommendation.recommendation;
+    result.innerHTML = `<strong>Recommended: ${slot.day}, ${slot.hour}:00 · ${slot.category}</strong><br>${recommendation.reasons.join(' · ')}. Confidence: ${recommendation.confidence}%. <button class="ai-button" type="button" id="bookAiSlot">Book this slot</button>`;
+    document.getElementById('bookAiSlot').addEventListener('click', () => {
+      window.location.href = `student-login.html?day=${encodeURIComponent(slot.day)}&hour=${slot.hour}&cat=${encodeURIComponent(slot.category)}`;
+    });
+  } catch (error) {
+    result.textContent = `Could not generate a recommendation: ${error.message}. Start the Python server and try again.`;
+  } finally {
+    button.textContent = 'Find my best slot';
+    button.disabled = false;
+  }
+});
+
+const CATEGORY_LABELS = { courts: 'Courts', fields: 'Fields', gyms: 'Gyms' };
+function formatHour(hour){
+  const h12 = ((hour + 11) % 12) + 1;
+  return `${h12} ${hour >= 12 ? 'PM' : 'AM'}`;
+}
+function forecastCardsHtml(items, cat){
+  const label = CATEGORY_LABELS[cat] || cat;
+  return `<div class="forecast-cards">` + items.map(f => `
+    <div class="forecast-card">
+      <span class="fc-cat">${label}</span>
+      <strong>${f.day} ${formatHour(f.hour)}</strong>
+      <div class="fc-metric">Predicted demand: <b>${f.predicted_demand}%</b></div>
+      <div class="fc-metric">Confidence: <b>${f.confidence}%</b></div>
+    </div>`).join('') + `</div>`;
+}
+
+document.getElementById('askForecast').addEventListener('click', async () => {
+  const button = document.getElementById('askForecast');
+  const result = document.getElementById('forecastResult');
+  const windowDays = +document.getElementById('forecastWindow').value;
+  button.textContent = 'Building forecast…';
+  button.disabled = true;
+  result.style.display = 'block';
+  result.textContent = 'Analysing booking history…';
+  try {
+    const history = getHistory(currentCategory, windowDays);
+    const response = await apiFetch('/api/ai/forecast', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ category: currentCategory, history })
+    });
+    const data = await parseApiResponse(response);
+    if (!response.ok || data.error) throw new Error(data.error || 'Forecast unavailable');
+    const busiest = data.forecast.slice(0, 4);
+    const quietest = data.forecast.slice(-4).reverse();
+    result.innerHTML =
+      `<p class="forecast-meta">${data.model} · trained on ${data.lookback_days}-day history</p>` +
+      `<h3>Busiest predicted slots next week</h3>${forecastCardsHtml(busiest, currentCategory)}` +
+      `<h3>Best slots to book next week</h3>${forecastCardsHtml(quietest, currentCategory)}`;
+  } catch (error) {
+    result.textContent = `Could not generate a forecast: ${error.message}. Start the Python server and try again.`;
+  } finally {
+    button.textContent = 'Generate 7‑day forecast';
+    button.disabled = false;
+  }
+});
+
+/* ---------- FAIRNESS RULES ---------- */
+function canBook(cat,day,hour){
+  const slot=occupancies[cat][day][hour];
+  if(slot.type==='reserved')return {allowed:false,reason:`Reserved for ${slot.group}`};
+  const p=currentProfile();
+  const daily=Object.values(occupancies[cat][day]).filter(s=>s.type==='booked'&&s.user===p.name&&(s.reg||'')===p.reg).length;
+  if(daily>=2)return {allowed:false,reason:'Maximum 2 bookings per day reached'};
+  const cutoff=Date.now()-FAIRNESS_WINDOW_DAYS*86400000;
+  const recent=getFairnessHistory().filter(x=>x.reg===p.reg&&Number(x.ts)>=cutoff).length;
+  if(recent>=6)return {allowed:false,reason:'Rolling 7-day fairness limit reached (6 bookings)'};
+  if(slot.type==='booked'&&slot.user===p.name&&(slot.reg||'')===p.reg)return {allowed:false,reason:'Already booked by you'};
+  return {allowed:true};
+}
+
+/* ---------- RENDER CALENDAR ---------- */
+function renderCalendar(cat){
+  const container = document.getElementById('calendar-' + cat);
+  container.innerHTML = '';
+  days.forEach(d=>{
+    const dayCol = document.createElement('div');
+    dayCol.className = 'day-column';
+    const hdr = document.createElement('div');
+    hdr.className = 'day-header';
+    hdr.textContent = d;
+    dayCol.appendChild(hdr);
+    hours.forEach(h=>{
+      const slotDiv = document.createElement('div');
+      slotDiv.className='slot';
+      slotDiv.dataset.day = d;
+      slotDiv.dataset.hour = h;
+      slotDiv.dataset.category = cat;
+      const timeLabel = document.createElement('div');
+      timeLabel.className='time';
+      timeLabel.textContent = `${h}:00`;
+      slotDiv.appendChild(timeLabel);
+      const info = occupancies[cat][d][h];
+      if (info.type !== 'free') {
+        const b = document.createElement('div');
+        if (info.type==='reserved') {
+          b.className = 'booking reserved';
+          b.textContent = `Reserved: ${info.group}`;
+        } else {
+          b.className = 'booking student';
+          b.textContent = `Booked by ${info.user}${info.reg ? ` (${info.reg})` : ''}`;
+        }
+        slotDiv.appendChild(b);
+      }
+      dayCol.appendChild(slotDiv);
+    });
+    container.appendChild(dayCol);
+  });
+}
+
+/* initial render all calendars */
+categories.forEach(renderCalendar);
+renderFairnessProfile();
+
+/* ---------- TAB SWITCHING ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    categories.forEach(cat=>{
+      const el = document.getElementById('calendar-' + cat);
+      el.style.display = (cat === btn.dataset.category) ? 'grid' : 'none';
+    });
+    currentCategory = btn.dataset.category;
+  });
+});
+
+/* ---------- AUTO BOOK FROM LOGIN REDIRECT ---------- */
+const bp = new URLSearchParams(window.location.search);
+const bookDay = bp.get('bookDay');
+const bookHour = bp.get('bookHour');
+const bookCat = bp.get('bookCat') || 'courts';
+if (bookDay && bookHour) {
+  const h = +bookHour;
+  const categoryData = occupancies[bookCat];
+  const info = categoryData && categoryData[bookDay] ? categoryData[bookDay][h] : null;
+  const studentName = sessionStorage.getItem('fs_name') || 'You';
+  const studentReg = sessionStorage.getItem('fs_reg') || '';
+  const userType = sessionStorage.getItem('fs_user_type') || 'Student';
+  if (info && info.type === 'free') {
+    const res = canBook(bookCat, bookDay, h);
+    if (res.allowed) {
+      occupancies[bookCat][bookDay][h] = {type:'booked', user:studentName, reg:studentReg, userType};
+      recordFairnessBooking(bookCat, bookDay, h);
+      saveCategory(bookCat);
+      renderFairnessProfile();
+      renderSlot(bookCat, bookDay, h);
+    } else {
+      alert(res.reason);
+    }
+  } else if (info && info.type === 'booked') {
+    // already booked
+  } else {
+    alert('Slot no longer available');
+  }
+  history.replaceState(null, '', 'booking-dashboard.html');
+}
+
+/* ---------- EVENT DELEGATION ---------- */
+categories.forEach(cat=>{
+  const cal = document.getElementById('calendar-' + cat);
+  cal.addEventListener('click', (e) => {
+    const slot = e.target.closest('.slot');
+    if (!slot) return;
+    const day = slot.dataset.day;
+    const hour = +slot.dataset.hour;
+    const catLocal = slot.dataset.category;
+    const info = occupancies[catLocal][day][hour];
+    if (info.type === 'booked') {
+      window.location.href = `student-login.html?cancel=1&day=${day}&hour=${hour}&cat=${catLocal}`;
+    } else if (info.type === 'free') {
+      window.location.href = `student-login.html?day=${day}&hour=${hour}&cat=${catLocal}`;
+    }
+  });
+});
+
+function renderSlot(cat, day, hour){
+  const selector = `.slot[data-category="${cat}"][data-day="${day}"][data-hour="${hour}"]`;
+  const slotDiv = document.querySelector(selector);
+  if (!slotDiv) return;
+  slotDiv.querySelectorAll('.booking').forEach(el=>el.remove());
+  const info = occupancies[cat][day][hour];
+  if (info.type !== 'free') {
+    const b = document.createElement('div');
+    if (info.type==='reserved') {
+      b.className = 'booking reserved';
+      b.textContent = `Reserved: ${info.group}`;
+    } else {
+      b.className = 'booking student';
+      b.textContent = `Booked by ${info.user}${info.reg ? ` (${info.reg})` : ''}`;
+    }
+    slotDiv.appendChild(b);
+  }
+}
+
+/* ---------- SYNC ACROSS TABS ---------- */
+window.addEventListener('storage', (e)=>{
+  if(e.key && e.key.startsWith('facilityOccupancy_')){
+    location.reload();
+  }
+});
+</script>
+</body>
+</html>

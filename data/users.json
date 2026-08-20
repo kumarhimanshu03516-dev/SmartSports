@@ -1,0 +1,14 @@
+{
+  "admin": {
+    "username": "admin",
+    "password": "2f1935ce3b40b994651ea8466fedc75d$f72f7fc7745863926650dccf2e84c774dda0af6d69bef1a4401a4e422356761a"
+  },
+  "students": [
+    {
+      "name": "Suffer",
+      "reg": "2006",
+      "password": "05bdc353e7428c2ae239b35864a1c7b8$72526b9aad45ffbee14e66f1f7ac5b33e24974268da041ed51c97492bac88197",
+      "userType": "Student"
+    }
+  ]
+}

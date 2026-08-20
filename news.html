@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>College Sports News – Community Sports Facility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --court-navy:#101B33;
+    --court-navy-light:#1D2E56;
+    --court-navy-deep:#0A1226;
+    --chalk:#F6F4EE;
+    --line-white:#ffffff;
+    --whistle-orange:#FF6B35;
+    --whistle-orange-dark:#D6491F;
+    --turf-green:#17845F;
+    --turf-green-light:#E3F3EC;
+    --amber:#F2B705;
+    --booked-blue:#2E6FE0;
+    --slate:#66707E;
+    --border:#E3E1DA;
+    --shadow-sm: 0 1px 3px rgba(10,18,38,.08);
+    --shadow-md: 0 10px 28px rgba(10,18,38,.14);
+    --radius: 10px;
+    --transition: .2s ease;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0;
+    font-family:'Work Sans',Arial,sans-serif;
+    background:var(--chalk);
+    color:var(--court-navy);
+    line-height:1.6;
+  }
+  a { color:inherit; text-decoration:none; }
+  .top-nav { display:flex; align-items:center; justify-content:space-between; padding:14px 28px; background:var(--court-navy-deep); }
+  .top-nav-left { display:flex; align-items:center; gap:12px; }
+  .top-nav-actions { display:flex; align-items:center; gap:8px; }
+  .logo { height:40px; width:auto; border-radius:6px; }
+  .brand-name { font-family:'Oswald',sans-serif; font-weight:600; font-size:.95rem; letter-spacing:.04em; text-transform:uppercase; color:var(--line-white); }
+  .home-link { color:rgba(255,255,255,.85); font-family:'Oswald',sans-serif; font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em; padding:9px 14px; border-radius:6px; transition:var(--transition); }
+  .home-link:hover { background:rgba(255,255,255,0.1); color:var(--line-white); }
+  .theme-toggle {
+    width:38px; height:38px; border:1px solid rgba(255,255,255,.18); border-radius:50%;
+    background:rgba(255,255,255,.08); color:#fff; cursor:pointer; font-size:1rem;
+    display:inline-flex; align-items:center; justify-content:center; transition:var(--transition);
+  }
+  .theme-toggle:hover { background:rgba(255,255,255,.16); transform:translateY(-1px); }
+  .theme-toggle:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+  .page-header {
+    background:
+      radial-gradient(ellipse 800px 420px at 85% -20%, rgba(242,183,5,0.10), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px),
+      linear-gradient(180deg, var(--court-navy) 0%, var(--court-navy-light) 100%);
+    padding:64px 20px 42px;
+    text-align:center;
+    border-bottom:5px solid var(--whistle-orange);
+  }
+  .page-header .kicker { display:inline-flex; align-items:center; gap:8px; font-family:'Space Mono',monospace; font-size:.7rem; letter-spacing:.25em; text-transform:uppercase; color:var(--amber); margin:0 0 10px; }
+  .page-header .kicker::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--whistle-orange); box-shadow:0 0 0 3px rgba(255,107,53,.25); }
+  .page-header h1 { font-family:'Oswald',sans-serif; font-weight:700; font-size:2.8rem; letter-spacing:.02em; text-transform:uppercase; color:var(--line-white); margin:0; line-height:1.1; }
+  .container { max-width:1100px; margin:0 auto; padding:48px 20px 72px; }
+  .news-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:28px; }
+  .news-card { background:var(--line-white); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); transition:var(--transition); }
+  .news-card:hover { box-shadow:var(--shadow-md); transform:translateY(-5px); }
+  .news-photo {
+    height:190px; position:relative; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, var(--tint, var(--turf-green)) 0%, var(--tint-dark, #10573f) 100%);
+  }
+  .news-photo::before {
+    content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(135deg, rgba(255,255,255,0.07) 0 2px, transparent 2px 18px);
+  }
+  .news-photo .glyph { position:relative; font-family:'Oswald',sans-serif; font-weight:700; font-size:3.4rem; color:rgba(255,255,255,.92); letter-spacing:.02em; text-transform:uppercase; }
+  .news-card:nth-child(1) .news-photo { --tint:#17845F; --tint-dark:#0E5A40; }
+  .news-card:nth-child(2) .news-photo { --tint:#FF6B35; --tint-dark:#C24A1F; }
+  .news-card:nth-child(3) .news-photo { --tint:#2E6FE0; --tint-dark:#1D4FAF; }
+  .news-card:nth-child(4) .news-photo { --tint:#101B33; --tint-dark:#050A16; }
+  .news-body { padding:24px; }
+  .news-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-family:'Space Mono',monospace; font-size:.65rem; color:var(--slate); }
+  .news-category { background:var(--whistle-orange); color:#fff; padding:3px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+  .news-date { color:var(--slate); }
+  .news-title { font-family:'Oswald',sans-serif; font-weight:600; font-size:1.2rem; text-transform:uppercase; letter-spacing:.02em; color:var(--court-navy); margin:0 0 10px; }
+  .news-excerpt { font-size:.95rem; color:var(--slate); margin:0 0 16px; }
+  .news-link { display:inline-flex; align-items:center; gap:6px; font-family:'Oswald',sans-serif; font-weight:600; font-size:.85rem; text-transform:uppercase; letter-spacing:.04em; color:var(--whistle-orange); transition:color var(--transition); }
+  .news-link:hover { color:var(--whistle-orange-dark); }
+  .news-link::after { content:"→"; transition:transform var(--transition); }
+  .news-link:hover::after { transform:translateX(4px); }
+  footer { border-top:1px solid var(--border); padding:28px 20px; font-family:'Space Mono',monospace; font-size:.7rem; color:var(--slate); text-align:center; letter-spacing:.05em; }
+  body.dark-mode { background:#0E1526; color:#F4F7FB; }
+  body.dark-mode .news-card { background:#151F33; border-color:#2A3854; box-shadow:0 1px 3px rgba(0,0,0,.28); }
+  body.dark-mode .news-title { color:#F4F7FB; }
+  body.dark-mode .news-meta,
+  body.dark-mode .news-date,
+  body.dark-mode .news-excerpt,
+  body.dark-mode footer { color:#B7C0CC; }
+  body.dark-mode footer { border-color:#2A3854; }
+  @media (max-width:600px) {
+    .page-header h1 { font-size:2.2rem; }
+    .news-body { padding:20px; }
+    .top-nav { padding:12px 16px; }
+    .logo { height:32px; }
+  }
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="top-nav-left">
+    <img class="logo" src="https://static1.squarespace.com/static/57713a8e2994cae381dd86fe/t/5a06f38af9619a1bb0d41f1a/1510405003944/SOA-PNG.png?format=1500w" alt="Logo">
+    <span class="brand-name">Community Sports Facility</span>
+  </div>
+  <div class="top-nav-actions">
+    <a href="index.html" class="home-link">Home</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">☾</button>
+  </div>
+</nav>
+
+<header class="page-header">
+  <p class="kicker">College Sports Updates</p>
+  <h1>Latest News</h1>
+</header>
+
+<div class="container">
+  <div class="news-grid">
+    <!-- Article 1 -->
+    <article class="news-card">
+      <div class="news-photo"><span class="glyph">⚽</span></div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-category">Soccer</span>
+          <time class="news-date" datetime="2025-08-10">Aug 10, 2025</time>
+        </div>
+        <h2 class="news-title">University Lions Capture National Title</h2>
+        <p class="news-excerpt">The Lions defeated the Eagles 3‑1 in a thrilling final, securing their first championship in 12 years.</p>
+        <a href="#" class="news-link">Read more</a>
+      </div>
+    </article>
+
+    <!-- Article 2 -->
+    <article class="news-card">
+      <div class="news-photo"><span class="glyph">🏀</span></div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-category">Basketball</span>
+          <time class="news-date" datetime="2025-08-08">Aug 8, 2025</time>
+        </div>
+        <h2 class="news-title">Midwest Wildcats Edge Rivals in Overtime</h2>
+        <p class="news-excerpt">A buzzer‑beater three gave the Wildcats a 78‑76 win, sending them to the Final Four.</p>
+        <a href="#" class="news-link">Read more</a>
+      </div>
+    </article>
+
+    <!-- Article 3 -->
+    <article class="news-card">
+      <div class="news-photo"><span class="glyph">🏃</span></div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-category">Track &amp; Field</span>
+          <time class="news-date" datetime="2025-08-05">Aug 5, 2025</time>
+        </div>
+        <h2 class="news-title">Record‑Breaking Sprint at College Invitational</h2>
+        <p class="news-excerpt">Freshman phenom runs 9.92 s in the 100 m, shattering the meet record and earning All‑American honors.</p>
+        <a href="#" class="news-link">Read more</a>
+      </div>
+    </article>
+
+    <!-- Article 4 -->
+    <article class="news-card">
+      <div class="news-photo"><span class="glyph">🏊</span></div>
+      <div class="news-body">
+        <div class="news-meta">
+          <span class="news-category">Swimming</span>
+          <time class="news-date" datetime="2025-08-02">Aug 2, 2025</time>
+        </div>
+        <h2 class="news-title">Aqua Knights Dominate Pool Events</h2>
+        <p class="news-excerpt">The Knights collected 12 gold medals, setting three new conference records across freestyle and medley relays.</p>
+        <a href="#" class="news-link">Read more</a>
+      </div>
+    </article>
+  </div>
+</div>
+
+<footer>© 2025 Community Sports Facility · College Sports News</footer>
+<script>
+(function(){
+  const key = 'soaDarkMode';
+  const button = document.querySelector('.theme-toggle');
+  function applyTheme(isDark){
+    document.body.classList.toggle('dark-mode', isDark);
+    if(button){
+      button.textContent = isDark ? '☀' : '☾';
+      button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  applyTheme(localStorage.getItem(key) === 'true');
+  if(button){
+    button.addEventListener('click', () => {
+      const next = !document.body.classList.contains('dark-mode');
+      localStorage.setItem(key, String(next));
+      applyTheme(next);
+    });
+  }
+})();
+</script>
+</body>
+</html>

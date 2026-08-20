@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin – Community Sports Facility</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --court-navy:#101B33;
+    --court-navy-light:#1D2E56;
+    --court-navy-deep:#0A1226;
+    --chalk:#F6F4EE;
+    --line-white:#ffffff;
+    --whistle-orange:#FF6B35;
+    --whistle-orange-dark:#D6491F;
+    --turf-green:#17845F;
+    --turf-green-light:#E3F3EC;
+    --amber:#F2B705;
+    --amber-dark:#B88600;
+    --booked-blue:#2E6FE0;
+    --slate:#66707E;
+    --border:#E3E1DA;
+    --shadow-sm:0 1px 3px rgba(10,18,38,.08);
+    --shadow-md:0 10px 28px rgba(10,18,38,.14);
+    --radius:10px;
+    --transition:.2s ease;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family:'Work Sans',Arial,sans-serif;
+    margin:0;
+    padding:0 0 60px;
+    background:var(--chalk);
+    color:var(--court-navy);
+  }
+  a { text-decoration:none; }
+
+  .top-nav { display:flex; align-items:center; justify-content:space-between; padding:14px 28px; background:var(--court-navy-deep); }
+  .top-nav-left { display:flex; align-items:center; gap:12px; }
+  .top-nav-actions { display:flex; align-items:center; gap:8px; }
+  .logo { height:40px; width:auto; border-radius:6px; }
+  .brand-name { font-family:'Oswald',sans-serif; font-weight:600; font-size:.95rem; letter-spacing:.04em; text-transform:uppercase; color:var(--line-white); }
+  .home-link { color:rgba(255,255,255,.85); font-family:'Oswald',sans-serif; font-weight:600; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.04em; padding:9px 14px; border-radius:6px; transition:var(--transition); }
+  .home-link:hover { background:rgba(255,255,255,0.1); color:var(--line-white); }
+  .theme-toggle {
+    width:38px; height:38px; border:1px solid rgba(255,255,255,.18); border-radius:50%;
+    background:rgba(255,255,255,.08); color:#fff; cursor:pointer; font-size:1rem;
+    display:inline-flex; align-items:center; justify-content:center; transition:var(--transition);
+  }
+  .theme-toggle:hover { background:rgba(255,255,255,.16); transform:translateY(-1px); }
+  .theme-toggle:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+
+  .scoreboard {
+    background:
+      radial-gradient(ellipse 800px 420px at 85% -20%, rgba(242,183,5,0.10), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 26px),
+      linear-gradient(180deg, var(--court-navy) 0%, var(--court-navy-light) 100%);
+    padding:36px 20px 30px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:5px solid var(--whistle-orange);
+  }
+  .scoreboard-inner {
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .kicker {
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin:0 0 8px;
+  }
+  .kicker::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--whistle-orange); box-shadow:0 0 0 3px rgba(255,107,53,.25); }
+  h1 {
+    font-family:'Oswald',sans-serif;
+    font-weight:700;
+    font-size:2.35rem;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    color:var(--line-white);
+    margin:0;
+    line-height:1.05;
+  }
+  .week-clock {
+    font-family:'Space Mono',monospace;
+    color:rgba(255,255,255,0.65);
+    font-size:0.85rem;
+    text-align:right;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:8px;
+    padding:10px 16px;
+  }
+  .week-clock strong {
+    display:block;
+    font-size:1.5rem;
+    color:var(--amber);
+    letter-spacing:0.04em;
+  }
+  .container { max-width:1100px; margin:0 auto; padding:0 20px; }
+  .insight-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .insight { border:1px solid var(--border); border-radius:8px; padding:18px; background:var(--chalk); }
+  .insight span { display:block; color:var(--slate); font-family:'Space Mono',monospace; font-size:.65rem; letter-spacing:.08em; text-transform:uppercase; }
+  .insight strong { display:block; color:var(--court-navy); font-family:'Oswald',sans-serif; font-size:1.4rem; margin:7px 0 4px; }
+  .insight p { color:var(--slate); font-size:.82rem; margin:0; line-height:1.45; }
+  .energy-compare { margin-top:6px; display:flex; flex-direction:column; gap:6px; }
+  .energy-row { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:.78rem; color:var(--court-navy); line-height:1.35; }
+  .energy-row .energy-label { color:var(--slate); }
+  .energy-row .energy-value { font-family:'Space Mono',monospace; font-weight:700; white-space:nowrap; }
+  .energy-row.consolidated .energy-label,
+  .energy-row.consolidated .energy-value { color:var(--turf-green); }
+  .energy-save { margin-top:2px; padding-top:8px; border-top:1px dashed var(--border); font-family:'Oswald',sans-serif; font-weight:700; font-size:.85rem; color:var(--turf-green); text-align:center; letter-spacing:.02em; }
+  .section {
+    margin-top:32px;
+    background:var(--line-white);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px 24px;
+    box-shadow:var(--shadow-sm);
+  }
+  h2 { font-family:'Oswald',sans-serif; font-weight:600; font-size:1.3rem; letter-spacing:.02em; text-transform:uppercase; color:var(--court-navy); margin:0 0 18px; display:flex; align-items:center; gap:10px; }
+  h2::before { content:""; width:6px; height:22px; background:var(--whistle-orange); border-radius:3px; }
+
+  .category-tabs { display:flex; justify-content:center; gap:10px; margin:16px 0 !important; flex-wrap:wrap; }
+  .tab-btn {
+    font-family:'Oswald',sans-serif; font-weight:600; font-size:.85rem; letter-spacing:.04em; text-transform:uppercase;
+    background:var(--line-white); color:var(--court-navy); border:1px solid var(--border);
+    padding:10px 22px; border-radius:999px; cursor:pointer; transition:var(--transition);
+  }
+  .tab-btn:hover { border-color:var(--turf-green); color:var(--turf-green); }
+  .tab-btn.active { background:var(--court-navy); color:#fff; border-color:var(--court-navy); box-shadow:var(--shadow-sm); }
+
+  table { width:100%; border-collapse:collapse; background:var(--line-white); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  th, td { padding:12px 16px; text-align:left; font-size:0.85rem; border-bottom:1px solid var(--border); }
+  th { background:var(--court-navy); color:var(--line-white); font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; font-size:.75rem; }
+  tbody tr:nth-child(even) { background:#FBFAF7; }
+  tbody tr:hover { background:var(--turf-green-light); }
+  tr:last-child td { border-bottom:none; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.68rem; font-weight:700; font-family:'Space Mono',monospace; letter-spacing:.03em; }
+  .badge-reserved { background:var(--court-navy); color:#fff; }
+  .badge-booked { background:var(--booked-blue); color:#fff; }
+  .badge-pending { background:var(--whistle-orange); color:#fff; }
+  .btn { display:inline-block; padding:8px 16px; border:none; border-radius:6px; font-family:'Oswald',sans-serif; font-weight:600; font-size:0.8rem; letter-spacing:.02em; text-transform:uppercase; cursor:pointer; transition:var(--transition); }
+  .btn-primary { background:var(--whistle-orange); color:#fff; }
+  .btn-primary:hover { background:var(--whistle-orange-dark); }
+  .btn-danger { background:var(--court-navy); color:#fff; }
+  .btn-danger:hover { background:var(--court-navy-deep); }
+  #cancelBooking { background:var(--whistle-orange); }
+  #cancelBooking:hover { background:var(--whistle-orange-dark); }
+  .btn:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-top:4px; }
+  .form-group { display:flex; flex-direction:column; }
+  label { font-size:0.75rem; font-weight:600; margin-bottom:6px; color:var(--slate); text-transform:uppercase; letter-spacing:.03em; }
+  select, input[type="time"], input[type="text"], input[type="password"] { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-family:'Work Sans',sans-serif; font-size:0.9rem; background:#fff; transition:var(--transition); }
+  select:focus, input:focus { outline:none; border-color:var(--turf-green); box-shadow:0 0 0 3px rgba(23,132,95,.15); }
+  .section .btn { margin-top:16px; }
+  .msg { margin-top:12px; font-family:'Space Mono',monospace; font-size:0.75rem; font-weight:700; min-height:16px; }
+  .msg.success { color:var(--turf-green); }
+  .msg.error { color:var(--whistle-orange-dark); }
+  footer { max-width:1100px; margin:34px auto 0; padding:0 20px; font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--slate); text-align:center; }
+  body.dark-mode { background:#0E1526; color:#F4F7FB; }
+  body.dark-mode .section,
+  body.dark-mode .energy-row .energy-label { color:#B7C0CC; }
+  body.dark-mode .energy-save { border-color:#2A3854; }
+  body.dark-mode .insight,
+  body.dark-mode table { background:#151F33; border-color:#2A3854; box-shadow:0 1px 3px rgba(0,0,0,.28); }
+  body.dark-mode h2,
+  body.dark-mode .insight strong { color:#F4F7FB; }
+  body.dark-mode .insight span,
+  body.dark-mode .insight p,
+  body.dark-mode label,
+  body.dark-mode footer { color:#B7C0CC; }
+  body.dark-mode th { background:#0A1226; }
+  body.dark-mode td { border-color:#2A3854; color:#E7ECF5; }
+  body.dark-mode tbody tr:nth-child(even) { background:#111B2E; }
+  body.dark-mode tbody tr:hover { background:#123D31; }
+  body.dark-mode .tab-btn { background:#151F33; color:#F4F7FB; border-color:#2A3854; }
+  body.dark-mode .tab-btn.active { background:#F2B705; color:#0A1226; border-color:#F2B705; }
+  body.dark-mode select,
+  body.dark-mode input[type="time"],
+  body.dark-mode input[type="text"],
+  body.dark-mode input[type="password"] { background:#0F1728; color:#F4F7FB; border-color:#2A3854; }
+  body.dark-mode select:focus,
+  body.dark-mode input:focus { box-shadow:0 0 0 3px rgba(77,210,157,.16); }
+  @media (max-width:720px) {
+    th, td { padding:8px 10px; font-size:0.78rem; }
+    .btn { padding:6px 10px; font-size:0.78rem; }
+    .insight-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:480px) {
+    .top-nav { padding:12px 16px; }
+    .logo { height:32px; }
+  }
+
+  .filter-bar { display:flex; align-items:flex-end; gap:16px; margin:0 0 18px; flex-wrap:wrap; }
+  .filter-group { display:flex; flex-direction:column; gap:6px; }
+  .filter-group label { font-family:'Space Mono',monospace; font-size:.65rem; text-transform:uppercase; letter-spacing:.06em; color:var(--slate); }
+  .filter-group select, .filter-group input { padding:9px 12px; border:1px solid var(--border); border-radius:6px; font-family:'Work Sans',sans-serif; font-size:.85rem; background:#fff; color:var(--court-navy); min-width:150px; }
+
+  .stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; margin-bottom:24px; }
+  .stat-box { background:var(--chalk); border:1px solid var(--border); border-radius:8px; padding:16px; text-align:center; }
+  .stat-box strong { display:block; font-family:'Oswald',sans-serif; font-size:1.8rem; color:var(--whistle-orange); }
+  .stat-box span { font-family:'Space Mono',monospace; font-size:0.65rem; letter-spacing:.08em; text-transform:uppercase; color:var(--slate); }
+
+  .chart-block { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+  .chart-card { border:1px solid var(--border); border-radius:8px; padding:16px 18px; background:var(--chalk); }
+  .chart-card h3 { font-family:'Oswald',sans-serif; font-size:0.85rem; text-transform:uppercase; letter-spacing:.04em; margin:0 0 12px; color:var(--court-navy); }
+  .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .bar-label { width:70px; font-size:0.75rem; text-transform:capitalize; color:var(--slate); flex-shrink:0; }
+  .bar-track { flex:1; background:var(--border); border-radius:5px; height:14px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:5px; transition:width .4s ease; }
+  .bar-value { width:38px; text-align:right; font-family:'Space Mono',monospace; font-size:0.72rem; color:var(--slate); flex-shrink:0; }
+
+  .waitlist-badge { display:inline-block; background:var(--amber); color:var(--court-navy); font-family:'Space Mono',monospace; font-size:0.68rem; font-weight:700; padding:3px 8px; border-radius:999px; cursor:pointer; border:none; }
+  .waitlist-badge:hover { filter:brightness(0.95); }
+
+  #toastStack { position:fixed; bottom:20px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:10px; max-width:320px; }
+  .toast {
+    background:var(--court-navy); color:#fff; padding:12px 16px; border-radius:8px;
+    font-family:'Work Sans',sans-serif; font-size:0.85rem; box-shadow:var(--shadow-md);
+    border-left:4px solid var(--turf-green); opacity:0; transform:translateY(8px);
+    animation: toastIn .25s ease forwards;
+  }
+  .toast.error { border-left-color:var(--whistle-orange); }
+  .toast.info { border-left-color:var(--booked-blue); }
+  @keyframes toastIn { to { opacity:1; transform:translateY(0); } }
+  .fs-modal-overlay {
+    position:fixed; inset:0; background:rgba(10,18,38,.55); display:flex; align-items:center; justify-content:center; z-index:10000;
+  }
+  .fs-modal {
+    background:#fff; border-radius:var(--radius); padding:24px; max-width:340px; width:90%;
+    box-shadow:var(--shadow-md); text-align:center; white-space:pre-line;
+  }
+  .fs-modal p { font-size:0.92rem; color:var(--court-navy); margin:0 0 18px; text-align:left; }
+  .fs-modal .fs-modal-row { display:flex; gap:10px; justify-content:center; }
+  .fs-modal button { padding:9px 18px; border:none; border-radius:6px; font-family:'Oswald',sans-serif; font-weight:600; font-size:.82rem; text-transform:uppercase; cursor:pointer; }
+  .fs-modal .fs-yes { background:var(--whistle-orange); color:#fff; }
+  .fs-modal .fs-no { background:var(--border); color:var(--court-navy); }
+
+  body.dark-mode .stat-box,
+  body.dark-mode .chart-card { background:#151F33; border-color:#2A3854; }
+  body.dark-mode .chart-card h3 { color:#F4F7FB; }
+  body.dark-mode .filter-group select,
+  body.dark-mode .filter-group input { background:#0F1728; color:#F4F7FB; border-color:#2A3854; }
+  body.dark-mode .bar-track { background:#2A3854; }
+  body.dark-mode .fs-modal { background:#151F33; color:#F4F7FB; }
+  body.dark-mode .fs-modal p { color:#F4F7FB; }
+
+  /* -------- Section ka color in future change krna hai, kuch jyada vibrant color hai-------- */
+
+  body.dark-mode .section { background:#030c1e; color:#F4F7FB; }
+  body.dark-mode .stats-row{color:#F4F7FB}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="top-nav-left">
+    <img class="logo" src="https://static1.squarespace.com/static/57713a8e2994cae381dd86fe/t/5a06f38af9619a1bb0d41f1a/1510405003944/SOA-PNG.png?format=1500w" alt="Logo">
+    <span class="brand-name">SOA Smart Sports</span>
+  </div>
+  <div class="top-nav-actions">
+    <span id="adminIdentity" class="home-link" style="cursor:default;"></span>
+    <a href="index.html" class="home-link">Home</a>
+    <button id="logoutBtn" class="home-link" type="button" style="cursor:pointer;background:none;border:none;font:inherit;">Log Out</button>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">☾</button>
+  </div>
+</nav>
+
+<div class="scoreboard">
+  <div class="scoreboard-inner">
+    <div>
+      <p class="kicker">SOA operations panel</p>
+      <h1>Smart Sports Facility</h1>
+    </div>
+    <div class="week-clock">Manage bookings<strong>&amp; group reservations</strong></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <section class="section">
+    <h2>Facility Intelligence</h2>
+    <div class="insight-grid">
+      <article class="insight"><span>Demand forecast</span><strong id="adminDemand">Calculating…</strong><p id="adminDemandNote">Reading booking data.</p></article>
+      <article class="insight"><span>Safety watch</span><strong id="adminSafety">Checking…</strong><p id="adminSafetyNote">Occupancy guidance is loading.</p></article>
+      <article class="insight"><span>Energy optimization</span><strong id="energyWindow">Calculating…</strong><div class="energy-compare" id="energyCompare"></div></article>
+    </div>
+  </section>
+
+  <!-- Category tabs -->
+  <div class="category-tabs">
+    <button class="tab-btn active" data-category="courts">Courts</button>
+    <button class="tab-btn" data-category="fields">Fields</button>
+    <button class="tab-btn" data-category="gyms">Gyms</button>
+  </div>
+
+  <!-- Usage dashboard -->
+  <section class="section">
+    <h2>Usage Dashboard</h2>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="chart-block" id="chartBlock"></div>
+  </section>
+
+  <!-- Current bookings per category -->
+  <section class="section">
+    <h2>All Slots Overview</h2>
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="adminFilterDay">Day</label>
+        <select id="adminFilterDay">
+          <option value="all">All days</option>
+          <option value="Mon">Mon</option><option value="Tue">Tue</option><option value="Wed">Wed</option>
+          <option value="Thu">Thu</option><option value="Fri">Fri</option><option value="Sat">Sat</option><option value="Sun">Sun</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="adminFilterStatus">Status</label>
+        <select id="adminFilterStatus">
+          <option value="all">All statuses</option>
+          <option value="free">Open</option>
+          <option value="booked">Booked</option>
+          <option value="reserved">Reserved</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="adminSearch">Search</label>
+        <input type="text" id="adminSearch" placeholder="Name, reg, or group…">
+      </div>
+      <button class="btn btn-primary" id="exportCsv" style="align-self:flex-end;">Export CSV</button>
+    </div>
+    <table id="slotsTable-courts" class="slotsTable">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Details</th>
+          <th>Waitlist</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <table id="slotsTable-fields" class="slotsTable" style="display:none;">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Details</th>
+          <th>Waitlist</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <table id="slotsTable-gyms" class="slotsTable" style="display:none;">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Details</th>
+          <th>Waitlist</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- Add group reservation -->
+  <section class="section">
+    <h2>Create Group Reservation</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="groupName">Group name</label>
+        <input type="text" id="groupName" placeholder="e.g. Youth Soccer" required>
+      </div>
+      <div class="form-group">
+        <label for="resDay">Day</label>
+        <select id="resDay"></select>
+      </div>
+      <div class="form-group">
+        <label for="resHour">Hour (24h)</label>
+        <select id="resHour"></select>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="addReservation">Add Reservation</button>
+    <p class="msg" id="resMsg"></p>
+  </section>
+
+  <!-- Remove user booking -->
+  <section class="section">
+    <h2>Cancel User Booking</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="cancelDay">Day</label>
+        <select id="cancelDay"></select>
+      </div>
+      <div class="form-group">
+        <label for="cancelHour">Hour (24h)</label>
+        <select id="cancelHour"></select>
+      </div>
+    </div>
+    <button class="btn btn-danger" id="cancelBooking">Cancel Booking</button>
+    <p class="msg" id="cancelMsg"></p>
+  </section>
+
+  <!-- Add student -->
+  <section class="section">
+    <h2>Add Student</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="e.g. Ananya Sharma" required>
+      </div>
+      <div class="form-group">
+        <label for="studentReg">Registration Number</label>
+        <input type="text" id="studentReg" placeholder="e.g. 2023CS001" required>
+      </div>
+      <div class="form-group">
+        <label for="studentPass">Password</label>
+        <input type="password" id="studentPass" placeholder="Set password" required>
+      </div>
+      <div class="form-group">
+        <label for="studentUserType">User type</label>
+        <select id="studentUserType">
+          <option value="Student">Student</option>
+        
+          <option value="PwD">PwD</option>
+          <option value="Faculty">Faculty</option>
+          <option value="Community">Community</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="addStudent">Add Student</button>
+    <p class="msg" id="studentMsg"></p>
+  </section>
+
+  <!-- Manage students -->
+  <section class="section">
+    <h2>Manage Students</h2>
+    <table id="studentsTable">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Registration Number</th>
+          <th>User Type</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="msg" id="manageStudentMsg"></p>
+  </section>
+
+  <!-- Change admin password -->
+  <section class="section">
+    <h2>Change Admin Password</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="currentAdminPass">Current password</label>
+        <input type="password" id="currentAdminPass" placeholder="Current password" required>
+      </div>
+      <div class="form-group">
+        <label for="newAdminPass">New password (min 8 characters)</label>
+        <input type="password" id="newAdminPass" placeholder="New password" required>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="changeAdminPass">Update Password</button>
+    <p class="msg" id="adminPassMsg"></p>
+  </section>
+
+</div>
+
+<footer>Admin panel – changes affect the public booking dashboard instantly</footer>
+
+<script>
+(function(){
+  const key = 'soaDarkMode';
+  const button = document.querySelector('.theme-toggle');
+  function applyTheme(isDark){
+    document.body.classList.toggle('dark-mode', isDark);
+    if(button){
+      button.textContent = isDark ? '☀' : '☾';
+      button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  applyTheme(localStorage.getItem(key) === 'true');
+  if(button){
+    button.addEventListener('click', () => {
+      const next = !document.body.classList.contains('dark-mode');
+      localStorage.setItem(key, String(next));
+      applyTheme(next);
+    });
+  }
+})();
+
+/* ---------- TOAST ---------- */
+function fsToast(message, type){
+  type = type || 'success';
+  let stack = document.getElementById('toastStack');
+  if(!stack){
+    stack = document.createElement('div');
+    stack.id = 'toastStack';
+    document.body.appendChild(stack);
+  }
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = message;
+  stack.appendChild(t);
+  setTimeout(()=>{ t.style.transition='opacity .3s ease'; t.style.opacity='0'; setTimeout(()=>t.remove(),300); }, 3200);
+}
+
+/* ---------- CONFIRM MODAL (replaces confirm()) ---------- */
+function fsConfirm(message){
+  return new Promise((resolve)=>{
+    const overlay = document.createElement('div');
+    overlay.className = 'fs-modal-overlay';
+    overlay.innerHTML = `<div class="fs-modal"><p>${message}</p><div class="fs-modal-row">
+      <button class="fs-yes">Yes</button><button class="fs-no">Cancel</button></div></div>`;
+    document.body.appendChild(overlay);
+    overlay.querySelector('.fs-yes').addEventListener('click', ()=>{ overlay.remove(); resolve(true); });
+    overlay.querySelector('.fs-no').addEventListener('click', ()=>{ overlay.remove(); resolve(false); });
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay){ overlay.remove(); resolve(false); } });
+  });
+}
+
+/* ---------- PROMPT MODAL (replaces prompt()) ---------- */
+function fsPrompt(message){
+  return new Promise((resolve)=>{
+    const overlay = document.createElement('div');
+    overlay.className = 'fs-modal-overlay';
+    overlay.innerHTML = `<div class="fs-modal"><p>${message}</p>
+      <input type="password" class="fs-prompt-input" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:6px;font:inherit;margin:8px 0 4px;box-sizing:border-box;">
+      <div class="fs-modal-row"><button class="fs-yes">OK</button><button class="fs-no">Cancel</button></div></div>`;
+    document.body.appendChild(overlay);
+    const input = overlay.querySelector('.fs-prompt-input');
+    input.focus();
+    const submit = ()=>{ const value = input.value; overlay.remove(); resolve(value); };
+    overlay.querySelector('.fs-yes').addEventListener('click', submit);
+    input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') submit(); });
+    overlay.querySelector('.fs-no').addEventListener('click', ()=>{ overlay.remove(); resolve(null); });
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay){ overlay.remove(); resolve(null); } });
+  });
+}
+
+/* ---------- ADMIN SESSION GUARD ---------- */
+// Must run before anything on this page reads/writes admin data.
+if(sessionStorage.getItem('fs_role') !== 'admin' || !sessionStorage.getItem('fs_token')){
+  location.href = 'admin-login.html';
+}
+const adminIdentityEl = document.getElementById('adminIdentity');
+if(adminIdentityEl){
+  adminIdentityEl.textContent = `Signed in as ${sessionStorage.getItem('fs_name') || 'Admin'}`;
+}
+
+/* ---------- SHARED MOCK DATA ---------- */
+const groups = ['Youth Soccer', 'Senior Fitness', "Women's League"];
+const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const hours = Array.from({length:12}, (_,i)=>i+8); // 8‑19
+const categories = ['courts','fields','gyms'];
+
+function generateEmptyCategory(){
+  const data = {};
+  days.forEach(d=>{
+    data[d] = {};
+    hours.forEach(h=>{ data[d][h] = {type:'free'}; });
+  });
+  return data;
+}
+function loadAll(){
+  const all = {};
+  categories.forEach(cat=>{
+    const stored = localStorage.getItem('facilityOccupancy_' + cat);
+    if(stored){
+      all[cat] = JSON.parse(stored);
+    } else {
+      const data = {};
+      days.forEach(d=>{
+        data[d] = {};
+        hours.forEach(h=>{
+          const rnd = Math.random();
+          if (rnd < 0.15) data[d][h] = {type:'reserved', group: groups[Math.floor(Math.random()*groups.length)]};
+          else if (rnd < 0.25) data[d][h] = {type:'booked', user:'You'};
+          else data[d][h] = {type:'free'};
+        });
+      });
+      all[cat] = data;
+    }
+  });
+  return all;
+}
+function saveCategory(cat){
+  localStorage.setItem('facilityOccupancy_' + cat, JSON.stringify(occupancies[cat]));
+}
+
+/* occupancy per category */
+let occupancies = loadAll();
+let currentCategory = 'courts';
+
+function renderAdminInsights(){
+  const slots = categories.flatMap(cat => days.flatMap(day => Object.values(occupancies[cat][day])));
+  const occupied = slots.filter(slot => slot.type !== 'free').length;
+  const percent = Math.round((occupied / slots.length) * 100);
+  document.getElementById('adminDemand').textContent = `${percent}% booked`;
+  document.getElementById('adminDemandNote').textContent = percent >= 40 ? 'Peak demand: keep alternate spaces open.' : 'Capacity is balanced across the week.';
+  const safety = Math.min(92, 34 + percent);
+  document.getElementById('adminSafety').textContent = `${safety}% capacity`;
+  document.getElementById('adminSafetyNote').textContent = safety >= 75 ? 'Review peak slots and stagger arrivals.' : 'No overcrowding risk detected.';
+}
+renderAdminInsights();
+
+/* ---------- Energy optimization (simulated, driven by live occupancy) ----------
+   Explainable model: for every hour we count how many facility categories
+   have at least one non-free slot that hour ("active facilities") and how
+   many total slots are occupied that hour across categories. We scan every
+   3-hour window and pick the one with the lowest average occupied-slot load
+   among windows that still have 2+ facilities running, since that's the
+   scenario where consolidating onto fewer facilities actually saves energy.
+   kWh figures are a simulated per-facility lighting/HVAC draw, not metered
+   data, but they respond to the real booking dataset. */
+function computeEnergyOptimization(){
+  const KWH_BASE = 2.6;        // simulated lighting + HVAC draw per active facility per hour
+  const KWH_PER_BOOKING = 1.1; // simulated extra draw per occupied slot in the window
+  const WINDOW_LEN = 3;        // hours per candidate window
+
+  const hourly = hours.map(h => {
+    const activeCount = categories.filter(cat =>
+      days.some(day => occupancies[cat][day][h] && occupancies[cat][day][h].type !== 'free')
+    ).length;
+    const bookedCount = categories.reduce((sum, cat) =>
+      sum + days.filter(day => occupancies[cat][day][h] && occupancies[cat][day][h].type !== 'free').length, 0);
+    return { hour: h, activeCount, bookedCount };
+  });
+
+  function bestWindow(requireMultiFacility){
+    let best = null;
+    for(let i = 0; i <= hourly.length - WINDOW_LEN; i++){
+      const slice = hourly.slice(i, i + WINDOW_LEN);
+      const avgBooked = slice.reduce((s,x)=>s+x.bookedCount,0) / WINDOW_LEN;
+      const avgActive = slice.reduce((s,x)=>s+x.activeCount,0) / WINDOW_LEN;
+      if(requireMultiFacility && avgActive < 2) continue;
+      if(!best || avgBooked < best.avgBooked){
+        best = { start: slice[0].hour, end: slice[slice.length-1].hour + 1, avgBooked, avgActive };
+      }
+    }
+    return best;
+  }
+
+  const best = bestWindow(true) || bestWindow(false);
+  const activeFacilities = Math.max(1, Math.round(best.avgActive));
+  const consolidatedFacilities = Math.max(1, Math.min(activeFacilities - 1, 2));
+  const currentUsage = activeFacilities * WINDOW_LEN * KWH_BASE + best.avgBooked * KWH_PER_BOOKING;
+  const consolidatedUsage = consolidatedFacilities * WINDOW_LEN * KWH_BASE + best.avgBooked * KWH_PER_BOOKING * (consolidatedFacilities / activeFacilities);
+  const saving = currentUsage > 0 ? ((currentUsage - consolidatedUsage) / currentUsage) * 100 : 0;
+
+  return {
+    windowLabel: `${best.start}:00–${best.end}:00`,
+    activeFacilities, consolidatedFacilities,
+    currentUsage: currentUsage.toFixed(1),
+    consolidatedUsage: consolidatedUsage.toFixed(1),
+    saving: saving.toFixed(1)
+  };
+}
+
+function renderEnergyOptimization(){
+  const e = computeEnergyOptimization();
+  const windowEl = document.getElementById('energyWindow');
+  const compareEl = document.getElementById('energyCompare');
+  if(windowEl) windowEl.textContent = e.windowLabel;
+  if(!compareEl) return;
+  if(e.consolidatedFacilities >= e.activeFacilities){
+    compareEl.innerHTML = `<div class="energy-row"><span class="energy-label">${e.activeFacilities} facility${e.activeFacilities===1?'':'ies'} active</span><span class="energy-value">${e.currentUsage} kWh</span></div>
+      <div class="energy-save" style="color:var(--slate);border-top:none;padding-top:0;">Already at minimum footprint for this window</div>`;
+    return;
+  }
+  compareEl.innerHTML = `<div class="energy-row"><span class="energy-label">${e.activeFacilities} facilities active simultaneously</span><span class="energy-value">${e.currentUsage} kWh</span></div>
+    <div class="energy-row consolidated"><span class="energy-label">→ Consolidate into ${e.consolidatedFacilities} facilit${e.consolidatedFacilities===1?'y':'ies'}</span><span class="energy-value">${e.consolidatedUsage} kWh</span></div>
+    <div class="energy-save">Projected saving: ${e.saving}%</div>`;
+}
+renderEnergyOptimization();
+
+/* ---------- POPULATE SELECTS ---------- */
+function fillSelect(id, options){
+  const sel = document.getElementById(id);
+  sel.innerHTML = options.map(o=>`<option value="${o}">${o}</option>`).join('');
+}
+fillSelect('resDay', days);
+fillSelect('resHour', hours.map(h=>`${h}:00`));
+fillSelect('cancelDay', days);
+fillSelect('cancelHour', hours.map(h=>`${h}:00`));
+
+/* ---------- RENDER TABLES ---------- */
+function slotMatchesFilters(slot, d){
+  const dayVal = document.getElementById('adminFilterDay') ? document.getElementById('adminFilterDay').value : 'all';
+  const statusVal = document.getElementById('adminFilterStatus') ? document.getElementById('adminFilterStatus').value : 'all';
+  const searchVal = document.getElementById('adminSearch') ? document.getElementById('adminSearch').value.trim().toLowerCase() : '';
+  if (dayVal !== 'all' && d !== dayVal) return false;
+  if (statusVal !== 'all' && slot.type !== statusVal) return false;
+  if (searchVal) {
+    const haystack = [slot.user, slot.reg, slot.group, ...(slot.waitlist||[]).map(w=>w.name+' '+w.reg)].filter(Boolean).join(' ').toLowerCase();
+    if (!haystack.includes(searchVal)) return false;
+  }
+  return true;
+}
+
+function renderTable(cat){
+  const tbody = document.querySelector('#slotsTable-' + cat + ' tbody');
+  tbody.innerHTML = '';
+  days.forEach(d=>{
+    hours.forEach(h=>{
+      const slot = occupancies[cat][d][h];
+      if (!slotMatchesFilters(slot, d)) return;
+      const tr = document.createElement('tr');
+      const statusHtml = slot.type==='free' ? '<span class="badge" style="background:var(--turf-green-light);color:var(--turf-green)">Open</span>'
+        : `<span class="badge badge-${slot.type}">${slot.type==='reserved'?'Reserved':slot.type==='booked'?'Booked':'Pending'}</span>`;
+      const detail = slot.type==='reserved' ? `Group: ${slot.group}` : slot.type==='booked' ? `User: ${slot.user}` : '';
+      const wl = slot.waitlist || [];
+      const waitlistHtml = wl.length
+        ? `<button type="button" class="waitlist-badge" data-cat="${cat}" data-day="${d}" data-hour="${h}" onclick="showWaitlist(this)">${wl.length} waiting</button>`
+        : '<span style="color:var(--slate);font-size:0.75rem;">—</span>';
+      const actionBtn = slot.type==='booked'
+        ? `<button class="btn btn-danger" data-cat="${cat}" data-day="${d}" data-hour="${h}" onclick="adminCancel(this)">Cancel</button>`
+        : slot.type==='reserved'
+        ? `<button class="btn btn-danger" data-cat="${cat}" data-day="${d}" data-hour="${h}" onclick="adminRemoveReservation(this)">Remove</button>`
+        : '';
+      tr.innerHTML = `<td>${d}</td><td>${h}:00</td><td>${statusHtml}</td><td>${detail}</td><td>${waitlistHtml}</td><td>${actionBtn}</td>`;
+      tbody.appendChild(tr);
+    });
+  });
+}
+categories.forEach(renderTable);
+['adminFilterDay','adminFilterStatus','adminSearch'].forEach(id=>{
+  const el = document.getElementById(id);
+  if (el) el.addEventListener(id === 'adminSearch' ? 'input' : 'change', ()=> renderTable(currentCategory));
+});
+
+/* ---------- WAITLIST VIEW / NOTIFY ---------- */
+window.showWaitlist = async function(btn){
+  const cat = btn.dataset.cat, d = btn.dataset.day, h = +btn.dataset.hour;
+  const slot = occupancies[cat][d][h];
+  const wl = slot.waitlist || [];
+  if (!wl.length) return;
+  const list = wl.map((w,i)=>`${i+1}. ${w.name} (${w.reg})`).join('\n');
+  const promote = await fsConfirm(`Waitlist for ${cat} ${d} ${h}:00:\n${list}\n\nNotify #1 (${wl[0].name}) that a spot may open up?`);
+  if (promote) {
+    const notifs = JSON.parse(localStorage.getItem('waitlistNotifications') || '[]');
+    notifs.push({reg: wl[0].reg, message:`Admin update: a ${cat} slot on ${d} at ${h}:00 you're waitlisted for may be opening — check the dashboard.`, ts: Date.now()});
+    localStorage.setItem('waitlistNotifications', JSON.stringify(notifs));
+    fsToast(`Notified ${wl[0].name}`);
+  }
+};
+
+/* ---------- STATS DASHBOARD ---------- */
+function renderStats(){
+  let totalFree=0, totalBooked=0, totalReserved=0, totalWaiting=0;
+  const perCat = {};
+  categories.forEach(cat=>{
+    let free=0, booked=0, reserved=0;
+    days.forEach(d=> hours.forEach(h=>{
+      const s = occupancies[cat][d][h];
+      if (s.type==='free') free++;
+      else if (s.type==='booked') booked++;
+      else if (s.type==='reserved') reserved++;
+      totalWaiting += (s.waitlist || []).length;
+    }));
+    perCat[cat] = {free, booked, reserved, total: free+booked+reserved};
+    totalFree+=free; totalBooked+=booked; totalReserved+=reserved;
+  });
+  const totalSlots = totalFree+totalBooked+totalReserved;
+  const fillRate = totalSlots ? Math.round(((totalBooked+totalReserved)/totalSlots)*100) : 0;
+
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-box"><strong>${totalSlots}</strong><span>Total slots / week</span></div>
+    <div class="stat-box"><strong>${totalBooked}</strong><span>Booked</span></div>
+    <div class="stat-box"><strong>${totalReserved}</strong><span>Reserved</span></div>
+    <div class="stat-box"><strong>${totalFree}</strong><span>Open</span></div>
+    <div class="stat-box"><strong>${fillRate}%</strong><span>Fill rate</span></div>
+    <div class="stat-box"><strong>${totalWaiting}</strong><span>On waitlists</span></div>
+  `;
+
+  const colors = {booked:'#2E6FE0', reserved:'#101B33', free:'#17845F'};
+  const chartHtml = categories.map(cat=>{
+    const c = perCat[cat];
+    const rows = ['booked','reserved','free'].map(k=>{
+      const pct = c.total ? Math.round((c[k]/c.total)*100) : 0;
+      return `<div class="bar-row">
+        <span class="bar-label">${k}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${colors[k]};"></div></div>
+        <span class="bar-value">${c[k]}</span>
+      </div>`;
+    }).join('');
+    return `<div class="chart-card"><h3>${cat}</h3>${rows}</div>`;
+  }).join('');
+  document.getElementById('chartBlock').innerHTML = chartHtml;
+}
+renderStats();
+
+/* ---------- CSV EXPORT ---------- */
+document.getElementById('exportCsv').addEventListener('click', ()=>{
+  const rows = [['Category','Day','Hour','Status','User/Group','Registration','Waitlist Count']];
+  categories.forEach(cat=>{
+    days.forEach(d=> hours.forEach(h=>{
+      const s = occupancies[cat][d][h];
+      const nameField = s.type==='reserved' ? (s.group||'') : s.type==='booked' ? (s.user||'') : '';
+      rows.push([cat, d, `${h}:00`, s.type, nameField, s.reg||'', (s.waitlist||[]).length]);
+    }));
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `facility-bookings-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  fsToast('CSV exported');
+});
+
+/* ---------- TAB SWITCHING ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    categories.forEach(cat=>{
+      const tbl = document.getElementById('slotsTable-' + cat);
+      tbl.style.display = (cat === btn.dataset.category) ? 'table' : 'none';
+    });
+    currentCategory = btn.dataset.category;
+    renderTable(currentCategory);
+  });
+});
+
+/* ---------- ADMIN ACTIONS ---------- */
+function promoteWaitlistOnCancel(cat, d, h, waitlist){
+  if(!waitlist || !waitlist.length) return;
+  const next = waitlist.shift();
+  const notifs = JSON.parse(localStorage.getItem('waitlistNotifications') || '[]');
+  notifs.push({reg: next.reg, message:`A ${cat} slot on ${d} at ${h}:00 that you were waitlisted for is now open!`, ts: Date.now()});
+  localStorage.setItem('waitlistNotifications', JSON.stringify(notifs));
+}
+async function adminCancel(btn){
+  const cat = btn.dataset.cat, d = btn.dataset.day, h = +btn.dataset.hour;
+  const ok = await fsConfirm('Cancel this user booking?');
+  if(ok){
+    const waitlist = occupancies[cat][d][h].waitlist || [];
+    occupancies[cat][d][h] = {type:'free'};
+    promoteWaitlistOnCancel(cat, d, h, waitlist);
+    if (waitlist.length) occupancies[cat][d][h].waitlist = waitlist;
+    saveCategory(cat); renderTable(cat); renderStats(); showMsg('cancelMsg','Booking cancelled','success'); fsToast('Booking cancelled');
+  }
+}
+async function adminRemoveReservation(btn){
+  const cat = btn.dataset.cat, d = btn.dataset.day, h = +btn.dataset.hour;
+  const ok = await fsConfirm('Remove this group reservation?');
+  if(ok){
+    occupancies[cat][d][h] = {type:'free'};
+    saveCategory(cat); renderTable(cat); renderStats(); showMsg('resMsg','Reservation removed','success'); fsToast('Reservation removed');
+  }
+}
+document.getElementById('addReservation').addEventListener('click',()=>{
+  const group = document.getElementById('groupName').value.trim();
+  const day = document.getElementById('resDay').value;
+  const hour = +document.getElementById('resHour').value.replace(':00','');
+  const cat = currentCategory;
+  if(!group){ showMsg('resMsg','Enter a group name','error'); return; }
+  if(occupancies[cat][day][hour].type!=='free'){ showMsg('resMsg','Slot not free','error'); return; }
+  occupancies[cat][day][hour] = {type:'reserved', group};
+  saveCategory(cat); renderTable(cat); renderStats(); showMsg('resMsg','Reservation added','success'); fsToast('Reservation added');
+});
+document.getElementById('cancelBooking').addEventListener('click',()=>{
+  const day = document.getElementById('cancelDay').value;
+  const hour = +document.getElementById('cancelHour').value.replace(':00','');
+  const cat = currentCategory;
+  if(occupancies[cat][day][hour].type!=='booked'){ showMsg('cancelMsg','No user booking to cancel','error'); return; }
+  const waitlist = occupancies[cat][day][hour].waitlist || [];
+  occupancies[cat][day][hour] = {type:'free'};
+  promoteWaitlistOnCancel(cat, day, hour, waitlist);
+  if (waitlist.length) occupancies[cat][day][hour].waitlist = waitlist;
+  saveCategory(cat); renderTable(cat); renderStats(); showMsg('cancelMsg','User booking cancelled','success'); fsToast('User booking cancelled');
+});
+
+function showMsg(elId, text, type){
+  const el = document.getElementById(elId);
+  el.textContent = text;
+  el.className = 'msg ' + type;
+  setTimeout(()=>{ el.textContent=''; el.className='msg'; },3000);
+}
+
+/* ---------- STUDENT MANAGEMENT (server-backed, admin session required) ---------- */
+// Always send admin API calls to the Python API (app.py, port 8000) so this
+// page works whether it's opened via the server itself or a separate dev
+// server. Every call carries the admin's session token — passwords are
+// never stored or displayed here; the server holds only salted hashes.
+const API_BASE = 'http://127.0.0.1:8000';
+
+function adminToken(){ return sessionStorage.getItem('fs_token'); }
+
+async function adminFetch(path, options = {}){
+  const response = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${adminToken()}`,
+      ...(options.headers || {})
+    }
+  });
+  if(response.status === 401){
+    sessionStorage.clear();
+    location.href = 'admin-login.html';
+    throw new Error('Session expired');
+  }
+  return response;
+}
+
+function escapeHtml(value){
+  return String(value || '').replace(/[&<>'"]/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;'
+  }[char]));
+}
+
+async function loadStudents(){
+  const response = await adminFetch('/api/admin/students');
+  const data = await response.json();
+  if(!response.ok) throw new Error(data.error || 'Could not load students');
+  return data.students;
+}
+
+async function renderStudentsTable(){
+  const tbody = document.querySelector('#studentsTable tbody');
+  let students;
+  try{
+    students = await loadStudents();
+  }catch(err){
+    tbody.innerHTML = `<tr><td colspan="4">Could not load students: ${escapeHtml(err.message)}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = '';
+  if(students.length === 0){
+    tbody.innerHTML = '<tr><td colspan="4">No students added yet.</td></tr>';
+    return;
+  }
+  students.forEach((student)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escapeHtml(student.name)}</td>
+      <td>${escapeHtml(student.reg)}</td>
+      <td>${escapeHtml(student.userType)}</td>
+      <td>
+        <button class="btn btn-primary" data-reg="${escapeHtml(student.reg)}" onclick="resetStudentPassword(this)">Reset Password</button>
+        <button class="btn btn-danger" data-reg="${escapeHtml(student.reg)}" onclick="deleteStudent(this)">Delete</button>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+async function resetStudentPassword(btn){
+  const reg = btn.dataset.reg;
+  const newPassword = await fsPrompt(`New password for ${reg} (min 6 characters):`);
+  if(newPassword === null) return;
+  if(newPassword.length < 6){
+    showMsg('manageStudentMsg','Password must be at least 6 characters','error'); return;
+  }
+  try{
+    const response = await adminFetch('/api/admin/students/reset-password', {
+      method: 'POST', body: JSON.stringify({ reg, new_password: newPassword })
+    });
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.error || 'Could not reset password');
+    showMsg('manageStudentMsg','Password reset','success');
+    fsToast('Password reset');
+  }catch(err){
+    showMsg('manageStudentMsg', err.message, 'error');
+  }
+}
+
+async function deleteStudent(btn){
+  const reg = btn.dataset.reg;
+  const ok = await fsConfirm('Delete this student?');
+  if(!ok) return;
+  try{
+    const response = await adminFetch('/api/admin/students/remove', {
+      method: 'POST', body: JSON.stringify({ reg })
+    });
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.error || 'Could not delete student');
+    renderStudentsTable();
+    showMsg('manageStudentMsg','Student deleted','success');
+    fsToast('Student deleted');
+  }catch(err){
+    showMsg('manageStudentMsg', err.message, 'error');
+  }
+}
+
+renderStudentsTable();
+
+document.getElementById('addStudent').addEventListener('click', async ()=>{
+  const name = document.getElementById('studentName').value.trim();
+  const reg = document.getElementById('studentReg').value.trim();
+  const pass = document.getElementById('studentPass').value;
+  const userType = document.getElementById('studentUserType').value;
+  if(!name || !reg || !pass){
+    showMsg('studentMsg','Enter student name, registration number and password','error'); return;
+  }
+  try{
+    const response = await adminFetch('/api/auth/student-register', {
+      method: 'POST', body: JSON.stringify({ name, reg, password: pass, userType })
+    });
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.error || 'Could not add student');
+    renderStudentsTable();
+    document.getElementById('studentName').value='';
+    document.getElementById('studentReg').value='';
+    document.getElementById('studentPass').value='';
+    showMsg('studentMsg','Student added','success');
+  }catch(err){
+    showMsg('studentMsg', err.message, 'error');
+  }
+});
+
+/* ---------- CHANGE ADMIN PASSWORD ---------- */
+document.getElementById('changeAdminPass').addEventListener('click', async ()=>{
+  const current_password = document.getElementById('currentAdminPass').value;
+  const new_password = document.getElementById('newAdminPass').value;
+  if(!current_password || !new_password){
+    showMsg('adminPassMsg','Enter your current and new password','error'); return;
+  }
+  if(new_password.length < 8){
+    showMsg('adminPassMsg','New password must be at least 8 characters','error'); return;
+  }
+  try{
+    const response = await adminFetch('/api/auth/admin-change-password', {
+      method: 'POST', body: JSON.stringify({ current_password, new_password })
+    });
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.error || 'Could not change password');
+    document.getElementById('currentAdminPass').value='';
+    document.getElementById('newAdminPass').value='';
+    showMsg('adminPassMsg','Password updated','success');
+    fsToast('Admin password updated');
+  }catch(err){
+    showMsg('adminPassMsg', err.message, 'error');
+  }
+});
+
+/* ---------- LOGOUT ---------- */
+const logoutBtn = document.getElementById('logoutBtn');
+if(logoutBtn){
+  logoutBtn.addEventListener('click', async ()=>{
+    try{ await adminFetch('/api/auth/logout', { method: 'POST', body: '{}' }); }catch(err){ /* ignore */ }
+    sessionStorage.clear();
+    location.href = 'admin-login.html';
+  });
+}
+
+/* ---------- SYNC ACROSS TABS ---------- */
+window.addEventListener('storage', (e)=>{
+  if(e.key && e.key.startsWith('facilityOccupancy_')){
+    location.reload();
+  }
+});
+</script>
+</body>
+</html>
